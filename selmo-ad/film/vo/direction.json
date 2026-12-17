@@ -1,0 +1,22 @@
+{
+ "voice": "en-NG-EzinneNeural",
+ "note": "Performance direction for the narration. Each unit is synthesised on its own with its own pace (rate) and lift (pitch), then joined with the gaps below, so the flow is designed rather than left to the voice. comma_gap lengthens the pauses at the commas inside a unit (the capability list in scene 4).",
+ "volume": "+10%",
+ "units": [
+  {"scene": "S1", "text": "A customer finds exactly what they want on your online store.", "rate": "+6%", "pitch": "+12Hz", "gap": 0.30, "how": "bright, curious, drawing you in"},
+  {"scene": "S1", "text": "They're interested, they have a question, so they message you.", "rate": "+8%", "pitch": "+14Hz", "gap": 0.55, "how": "light and quick, one breath"},
+  {"scene": "S2", "text": "But you're busy.", "rate": "+2%", "pitch": "+6Hz", "gap": 0.18, "how": "a knowing turn"},
+  {"scene": "S2", "text": "Packing orders, delivering, restocking.", "rate": "+14%", "pitch": "+10Hz", "gap": 0.30, "how": "hurried, the day running away"},
+  {"scene": "S2", "text": "Meanwhile, your customer is waiting.", "rate": "-2%", "pitch": "+2Hz", "gap": 0.30, "how": "slower, a little concern"},
+  {"scene": "S2", "text": "And every unanswered message is a sale slipping away.", "rate": "-4%", "pitch": "+0Hz", "gap": 0.85, "how": "weight on slipping away"},
+  {"scene": "S3", "text": "Now imagine someone who never misses a customer.", "rate": "+2%", "pitch": "+16Hz", "gap": 0.70, "how": "the lift: hope comes back"},
+  {"scene": "S3", "text": "Meet Amaka, your AI sales agent.", "rate": "-2%", "pitch": "+18Hz", "gap": 0.70, "how": "a smile, proud introduction"},
+  {"scene": "S4", "text": "She answers questions instantly, checks what's in stock, quotes the delivery fee, negotiates within your limits, and sends a payment link to complete the order.", "rate": "+8%", "pitch": "+14Hz", "gap": 0.70, "comma_gap": 0.50, "how": "confident list, each item rising to the next"},
+  {"scene": "S5", "text": "And Amaka is just one part of the system.", "rate": "+4%", "pitch": "+12Hz", "gap": 0.30, "how": "a reveal, zooming out"},
+  {"scene": "S5", "text": "Selmo brings your online store, inventory, orders, payments and delivery together, in one place.", "rate": "+8%", "pitch": "+14Hz", "gap": 0.75, "how": "building, landing on one place"},
+  {"scene": "S6", "text": "Spend less time chasing sales, and more time growing your business.", "rate": "+4%", "pitch": "+12Hz", "gap": 0.55, "how": "warm contrast, the promise"},
+  {"scene": "S6", "text": "Selmo.", "rate": "+0%", "pitch": "+16Hz", "gap": 0.30, "how": "the name, clean"},
+  {"scene": "S6", "text": "Sell better.", "rate": "+2%", "pitch": "+14Hz", "gap": 0.20, "how": "simple, sure"},
+  {"scene": "S6", "text": "Full business automation.", "rate": "+2%", "pitch": "+12Hz", "gap": 0.0, "how": "plain, final"}
+ ]
+}

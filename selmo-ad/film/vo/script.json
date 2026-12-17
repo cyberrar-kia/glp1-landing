@@ -1,8 +1,8 @@
 {
  "rate_wps": 2.8,
- "words": 120,
- "vo_end": 53.88,
- "film_end": 55.48,
+ "words": 121,
+ "vo_end": 55.31,
+ "film_end": 56.91,
  "pronounce": {
   "Amaka": "ah-MAH-kah (three even syllables, stress on the middle)",
   "Selmo": "SEL-moh"
@@ -17,162 +17,162 @@
   },
   {
    "scene": "S1",
-   "text": "They're interested.",
+   "text": "They're interested,",
    "start": 4.68,
-   "dur": 0.71,
+   "dur": 0.83,
    "emphasis": ""
   },
   {
    "scene": "S1",
-   "text": "They have a question.",
-   "start": 5.54,
-   "dur": 1.43,
+   "text": "they have a question,",
+   "start": 5.66,
+   "dur": 1.55,
    "emphasis": "question"
   },
   {
    "scene": "S1",
-   "text": "So they message you.",
-   "start": 7.12,
+   "text": "so they message you.",
+   "start": 7.36,
    "dur": 1.43,
    "emphasis": ""
   },
   {
    "scene": "S2",
    "text": "But you're busy.",
-   "start": 9.05,
+   "start": 9.29,
    "dur": 1.07,
    "emphasis": "busy"
   },
   {
    "scene": "S2",
-   "text": "Packing orders. Delivering. Restocking.",
-   "start": 10.32,
-   "dur": 1.79,
+   "text": "Packing orders, delivering, restocking.",
+   "start": 10.56,
+   "dur": 1.67,
    "emphasis": ""
   },
   {
    "scene": "S2",
    "text": "Meanwhile, your customer is waiting.",
-   "start": 12.46,
+   "start": 12.58,
    "dur": 1.91,
    "emphasis": "waiting"
   },
   {
    "scene": "S2",
    "text": "And every unanswered message is a sale slipping away.",
-   "start": 14.72,
+   "start": 14.84,
    "dur": 3.21,
    "emphasis": "slipping away"
   },
   {
    "scene": "S3",
    "text": "Now imagine someone who never misses a customer.",
-   "start": 18.78,
+   "start": 18.9,
    "dur": 2.86,
    "emphasis": "never misses"
   },
   {
    "scene": "S3",
    "text": "Meet Amaka,",
-   "start": 22.39,
-   "dur": 0.65,
+   "start": 22.51,
+   "dur": 0.83,
    "emphasis": "Amaka"
   },
   {
    "scene": "S3",
    "text": "your AI sales agent.",
-   "start": 23.24,
+   "start": 23.54,
    "dur": 1.43,
    "emphasis": "AI sales agent"
   },
   {
    "scene": "S4",
-   "text": "She answers questions instantly.",
-   "start": 25.37,
-   "dur": 1.43,
+   "text": "She answers questions instantly,",
+   "start": 25.67,
+   "dur": 1.55,
    "emphasis": "answers"
   },
   {
    "scene": "S4",
-   "text": "Checks what's in stock.",
-   "start": 27.35,
-   "dur": 1.43,
+   "text": "checks what's in stock,",
+   "start": 27.77,
+   "dur": 1.55,
    "emphasis": "stock"
   },
   {
    "scene": "S4",
-   "text": "Quotes the delivery fee.",
-   "start": 29.33,
-   "dur": 1.43,
+   "text": "quotes the delivery fee,",
+   "start": 29.87,
+   "dur": 1.55,
    "emphasis": "delivery"
   },
   {
    "scene": "S4",
-   "text": "Negotiates within your limits.",
-   "start": 31.31,
-   "dur": 1.43,
+   "text": "negotiates within your limits,",
+   "start": 31.97,
+   "dur": 1.55,
    "emphasis": "your limits"
   },
   {
    "scene": "S4",
-   "text": "And sends a payment link to complete the order.",
-   "start": 33.33,
+   "text": "and sends a payment link to complete the order.",
+   "start": 34.11,
    "dur": 3.21,
    "emphasis": "payment link"
   },
   {
    "scene": "S5",
    "text": "And Amaka is just one part of the system.",
-   "start": 37.3,
+   "start": 38.08,
    "dur": 3.21,
    "emphasis": "one part"
   },
   {
    "scene": "S5",
    "text": "Selmo brings your online store, inventory, orders, payments and delivery together,",
-   "start": 40.81,
-   "dur": 4.23,
+   "start": 41.59,
+   "dur": 4.41,
    "emphasis": "together"
   },
   {
    "scene": "S5",
    "text": "in one place.",
-   "start": 45.09,
+   "start": 46.05,
    "dur": 1.07,
    "emphasis": "one place"
   },
   {
    "scene": "S6",
-   "text": "Spend less time chasing sales.",
-   "start": 46.91,
-   "dur": 1.79,
+   "text": "Spend less time chasing sales,",
+   "start": 47.87,
+   "dur": 1.91,
    "emphasis": ""
   },
   {
    "scene": "S6",
-   "text": "More time growing your business.",
-   "start": 48.9,
-   "dur": 1.79,
+   "text": "and more time growing your business.",
+   "start": 49.98,
+   "dur": 2.14,
    "emphasis": "growing"
   },
   {
    "scene": "S6",
    "text": "Selmo.",
-   "start": 51.23,
+   "start": 52.67,
    "dur": 0.36,
    "emphasis": "Selmo"
   },
   {
    "scene": "S6",
    "text": "Sell better.",
-   "start": 51.89,
+   "start": 53.33,
    "dur": 0.71,
    "emphasis": ""
   },
   {
    "scene": "S6",
    "text": "Full business automation.",
-   "start": 52.81,
+   "start": 54.24,
    "dur": 1.07,
    "emphasis": ""
   }
