@@ -85,17 +85,17 @@ label.position.set(LX, LY, BD / 2 + 0.0025); label.receiveShadow = true; box.add
 box.position.y = BH / 2;
 
 // ---------- tote ----------
-function toteMesh(col, dark) {
+function toteMesh(col, dark, o = {}) {
   const g = new THREE.Group();
-  const H = 0.68, Wd = 1.0, D = 0.34;
+  const H = o.H || 0.68, Wd = o.Wd || 1.0, D = o.D || 0.34, tx = o.tx || 0.84, tz = o.tz || 0.72, hw = o.hw || 1;
   let geo = new RoundedBoxGeometry(Wd, H, D, 8, 0.07);
   geo.deleteAttribute('normal'); geo.deleteAttribute('uv'); geo = mergeVertices(geo, 1e-4);
   const p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     const t = (y + H / 2) / H;
-    x *= THREE.MathUtils.lerp(1.0, 0.84, t);
-    z *= THREE.MathUtils.lerp(1.0, 0.72, t);
+    x *= THREE.MathUtils.lerp(1.0, tx, t);
+    z *= THREE.MathUtils.lerp(1.0, tz, t);
     z += Math.sign(z) * 0.035 * Math.sin(Math.PI * Math.min(1, t * 1.05)) * Math.cos(Math.PI * x * 0.9);
     p.setXYZ(i, x, y + H / 2, z);
   }
@@ -103,18 +103,25 @@ function toteMesh(col, dark) {
   const mat = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(col), roughness: 0.52, sheen: 0.4, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xffffff), clearcoat: 0.08 });
   const bodyM = new THREE.Mesh(geo, mat); bodyM.castShadow = bodyM.receiveShadow = true; g.add(bodyM);
   const darkM = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(dark), roughness: 0.48, sheen: 0.3, sheenColor: new THREE.Color(0xffffff) });
-  const trim = new THREE.Mesh(new RoundedBoxGeometry(0.832, 0.034, D * 0.715, 3, 0.014), darkM);
+  const trim = new THREE.Mesh(new RoundedBoxGeometry(Wd * tx * 0.99, 0.034, D * tz * 0.993, 3, 0.014), darkM);
   trim.position.y = H - 0.026; trim.castShadow = trim.receiveShadow = true; g.add(trim);
   const handle = z => {
     const pts = [[-0.2, H - 0.03], [-0.205, H + 0.12], [-0.13, H + 0.27], [0, H + 0.31], [0.13, H + 0.27], [0.205, H + 0.12], [0.2, H - 0.03]]
-      .map(([x, y]) => new THREE.Vector3(x, y, z));
+      .map(([x, y]) => new THREE.Vector3(x * hw, H + (y - H) * hw, z));
     const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, 0.022, 16, false), darkM);
     m.castShadow = m.receiveShadow = true; return m;
   };
-  g.add(handle(0.085), handle(-0.085));
+  g.add(handle(0.085 * D / 0.34), handle(-0.085 * D / 0.34));
   return g;
 }
 const toteB = toteMesh('#25262E', '#121318'), toteT = toteMesh('#C8935C', '#94653A');
+// more of the shop's catalogue (store grid)
+const extra = [
+  ['tote-brown', toteMesh('#6E432A', '#45281A')],
+  ['bag-bucket', toteMesh('#E6D7BE', '#B89A70', { H: 0.8, Wd: 0.74, D: 0.52, tx: 0.95, tz: 0.9, hw: 0.82 })],
+  ['bag-mini', toteMesh('#7A2233', '#4A1420', { H: 0.5, Wd: 0.72, D: 0.3, tx: 0.88, tz: 0.78, hw: 0.7 })],
+  ['bag-shopper', toteMesh('#B7BCB0', '#7E8577', { H: 0.92, Wd: 0.9, D: 0.3, tx: 0.9, tz: 0.8, hw: 1.05 })],
+];
 
 // ---------- render helpers ----------
 function project(obj, v) { const w = v.clone(); obj.localToWorld(w); w.project(cam); return [(w.x * .5 + .5) * S, (-w.y * .5 + .5) * S]; }
@@ -164,7 +171,7 @@ window.renderAll = async () => {
   };
   scene.remove(box);
   // --- totes
-  for (const [name, m] of [['tote-black', toteB], ['tote-tan', toteT]]) {
+  for (const [name, m] of [['tote-black', toteB], ['tote-tan', toteT], ...extra]) {
     scene.add(m); aim(new THREE.Vector3(0, 0.48, 0), 6.2);
     const r = grab(); out[name] = exportCrop(r.canvas, r.crop);
     const T = (x, y, z) => P(project(m, new THREE.Vector3(x, y, z)), r.crop);
