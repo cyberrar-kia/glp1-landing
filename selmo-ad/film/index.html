@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Selmo · Meet Amaka · 9:16 master</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url(assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;src:url(assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url(assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url(assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url(assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;src:url(assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url(assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url(assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+html,body{margin:0;background:#111;color:#ddd;font:14px system-ui,sans-serif}
+#stage{display:block}
+body:not(.render) #stage{height:calc(100vh - 56px);width:auto;margin:0 auto}
+#ui{display:flex;gap:10px;align-items:center;padding:10px 16px;height:36px}
+#ui input[type=range]{flex:1}
+body.render #ui{display:none}
+</style>
+</head><body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<div id="ui"><button id="play">Play</button><input id="scrub" type="range" min="0" max="57" step="0.0333" value="0"><span id="tc">0.00</span></div>
+<script src="timeline.js"></script>
+<script src="src/lib.js"></script>
+<script src="src/amaka.js"></script>
+<script src="src/film.js"></script>
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('render')) document.body.classList.add('render');
+  const cv = document.getElementById('stage');
+  const ctx = cv.getContext('2d', { willReadFrequently: true, alpha: false });
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => i.decode().then(() => res(i), () => res(i)); i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
+  const ready = (async () => {
+    const weights = [400, 500, 600, 700, 800];
+    await Promise.all(weights.map(w => document.fonts.load(`${w} 40px "Plus Jakarta Sans"`, 'Aa₦Èkó·•')));
+    await document.fonts.ready;
+    const [amaka, wts, avatar, logo, boxPlain, boxTaped, boxLabeled, toteB, toteT] = await Promise.all([
+      'assets/amaka/amaka-2048.png', 'assets/amaka/weights.png', 'assets/amaka/avatar.png', 'assets/logo-tile.png',
+      'assets/props/box-plain.png', 'assets/props/box-taped.png', 'assets/props/box-labeled.png', 'assets/props/tote-black.png', 'assets/props/tote-tan.png'].map(img));
+    const meta = await (await fetch('assets/props/meta.json')).json();
+    const AM = new AmakaGL(amaka, wts);
+    FILM.init({ avatar, logo, boxPlain, boxTaped, boxLabeled, toteB, toteT }, AM, meta); window.AMK = AM;
+    // warm the emoji font
+    ctx.font = '40px "Noto Color Emoji"'; ctx.fillText('🙏🏾👌🏾🤝🏾🏠👇🏾🎉', 0, -100);
+    return true;
+  })();
+  const W = 1080, H = 1920, SHUTTER = 0.5 / TL.fps;   // 180° shutter
+  let acc = null;
+  function frame(t, samples = 12) {
+    if (samples <= 1 || !FILM.needsBlur(t)) { FILM.draw(ctx, t); return 1; }
+    if (!acc) acc = new Float32Array(W * H * 4); else acc.fill(0);
+    for (let i = 0; i < samples; i++) {
+      FILM.draw(ctx, t - SHUTTER / 2 + SHUTTER * (i + .5) / samples);
+      const d = ctx.getImageData(0, 0, W, H).data;
+      for (let j = 0; j < d.length; j++) acc[j] += d[j];
+    }
+    const out = ctx.createImageData(W, H), o = out.data, k = 1 / samples;
+    for (let j = 0; j < o.length; j++) o[j] = acc[j] * k + .5;
+    ctx.putImageData(out, 0, 0);
+    return samples;
+  }
+  window.film = { ready, frame, draw: t => FILM.draw(ctx, t), canvas: cv, TL, ctx };
+  // preview UI
+  const sc = document.getElementById('scrub'), tc = document.getElementById('tc'), pb = document.getElementById('play');
+  let playing = false, t0 = 0, s0 = 0;
+  const show = t => { FILM.draw(ctx, t); tc.textContent = t.toFixed(2); };
+  ready.then(() => { const t = +(qs.get('t') || 0); sc.value = t; show(t); }).catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#f66">${e.stack || e}</pre>`); });
+  sc.addEventListener('input', () => { playing = false; pb.textContent = 'Play'; show(+sc.value); });
+  pb.addEventListener('click', () => { playing = !playing; pb.textContent = playing ? 'Pause' : 'Play'; t0 = performance.now(); s0 = +sc.value; if (playing) requestAnimationFrame(loop); });
+  function loop(now) { if (!playing) return; let t = s0 + (now - t0) / 1000; if (t > TL.duration) { t = 0; t0 = now; s0 = 0; } sc.value = t; show(t); requestAnimationFrame(loop); }
+})();
+</script>
+</body></html>

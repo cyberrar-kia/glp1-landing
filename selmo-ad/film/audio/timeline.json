@@ -1,0 +1,706 @@
+{
+ "fps": 30,
+ "W": 1080,
+ "H": 1920,
+ "duration": 57,
+ "bpm": 112,
+ "beat": 0.5357142857142857,
+ "drop": 13.9,
+ "scenes": [
+  {
+   "id": "S1",
+   "name": "Website",
+   "t0": 0,
+   "t1": 3
+  },
+  {
+   "id": "S2",
+   "name": "They want to ask",
+   "t0": 3,
+   "t1": 5.33
+  },
+  {
+   "id": "S3",
+   "name": "You are busy",
+   "t0": 5.33,
+   "t1": 9.08
+  },
+  {
+   "id": "S4",
+   "name": "They are leaving",
+   "t0": 9.08,
+   "t1": 12.56
+  },
+  {
+   "id": "S5",
+   "name": "Meet Amaka",
+   "t0": 12.56,
+   "t1": 17.6
+  },
+  {
+   "id": "S6",
+   "name": "Amaka sells",
+   "t0": 17.6,
+   "t1": 40.42
+  },
+  {
+   "id": "S7",
+   "name": "Made the sale",
+   "t0": 40.42,
+   "t1": 42.84
+  },
+  {
+   "id": "S8",
+   "name": "Just the beginning",
+   "t0": 42.84,
+   "t1": 44.62
+  },
+  {
+   "id": "S9",
+   "name": "One system",
+   "t0": 44.62,
+   "t1": 51.94
+  },
+  {
+   "id": "S10",
+   "name": "Selmo",
+   "t0": 51.94,
+   "t1": 57
+  }
+ ],
+ "s1": {
+  "capIn": 0.06,
+  "capOut": 2.45,
+  "tap": 1.5786,
+  "flyA": 2.35,
+  "flyB": 3.05
+ },
+ "s2": {
+  "capIn": 3.15,
+  "capOut": 5,
+  "m1": 3.1857
+ },
+ "s3": {
+  "whipIn": [
+   5.05,
+   5.3286
+  ],
+  "whips": [
+   [
+    6.12,
+    6.4
+   ],
+   [
+    7.19,
+    7.4714
+   ]
+  ],
+  "tape": [
+   5.5964,
+   5.9964
+  ],
+  "totes": [
+   6.6679,
+   6.6679,
+   6.9357
+  ],
+  "label": 8.0071,
+  "badge": [
+   [
+    5.8643,
+    2
+   ],
+   [
+    7.2036,
+    4
+   ],
+   [
+    8.275,
+    7
+   ]
+  ],
+  "capIn": 5.42,
+  "lines": [
+   [
+    5.42,
+    "Packing orders."
+   ],
+   [
+    6.26,
+    "Restocking."
+   ],
+   [
+    7.33,
+    "Sorting deliveries."
+   ]
+  ],
+  "capOut": 8.86
+ },
+ "s4": {
+  "whipBack": [
+   8.8,
+   9.0786
+  ],
+  "m2": 9.3464,
+  "capIn": 9.5,
+  "capOut": 12.4,
+  "typeA": 9.9,
+  "typeB": 11.6,
+  "text": "Ok never mind, I'll just check anoth",
+  "dimA": 10.05,
+  "dimB": 10.75,
+  "dots": 11.7571,
+  "backA": 11.95,
+  "backB": 12.5
+ },
+ "s5": {
+  "push": [
+   12.56,
+   13.05
+  ],
+  "pings": [
+   12.8286,
+   13.0964,
+   13.3643
+  ],
+  "disc": 13.9,
+  "rise": [
+   14.1,
+   14.75
+  ],
+  "words": [
+   [
+    14.4357,
+    "Meet"
+   ],
+   [
+    14.7036,
+    "Amaka,"
+   ],
+   [
+    15.5071,
+    "your"
+   ],
+   [
+    15.775,
+    "AI sales agent."
+   ]
+  ],
+  "hl": 15.855,
+  "gesture": 14.7036,
+  "shrink": [
+   17,
+   17.75
+  ]
+ },
+ "s6": {
+  "cardIn": 17,
+  "msgs": [
+   {
+    "id": "TY0",
+    "who": "a",
+    "k": "typ",
+    "t": 17.75,
+    "end": 18.7214
+   },
+   {
+    "id": "A1",
+    "who": "a",
+    "t": 18.7214,
+    "tm": "2:21 PM",
+    "lines": [
+     "Hi Tobi! So sorry for the wait 🙏🏾",
+     "Yes, it's still available."
+    ]
+   },
+   {
+    "id": "C2",
+    "who": "c",
+    "t": 20.8643,
+    "lines": [
+     "Do you have it in brown?",
+     "Will my laptop fit?"
+    ]
+   },
+   {
+    "id": "TY1",
+    "who": "a",
+    "k": "typ",
+    "t": 21.9357,
+    "end": 22.4714
+   },
+   {
+    "id": "A2",
+    "who": "a",
+    "t": 22.4714,
+    "lines": [
+     "Brown just sold out, but black",
+     "and tan are in stock. And yes,",
+     "it fits a 15-inch laptop 👌🏾"
+    ]
+   },
+   {
+    "id": "C3",
+    "who": "c",
+    "t": 25.15,
+    "lines": [
+     "Ok, black. How much is",
+     "delivery to Lekki?"
+    ]
+   },
+   {
+    "id": "TY2",
+    "who": "a",
+    "k": "typ",
+    "t": 25.9536,
+    "end": 26.4893
+   },
+   {
+    "id": "A3",
+    "who": "a",
+    "t": 26.4893,
+    "lines": [
+     "Delivery to Lekki is ₦2,500."
+    ]
+   },
+   {
+    "id": "C4",
+    "who": "c",
+    "t": 28.3643,
+    "lines": [
+     "35k is too much o.",
+     "Do 30 for me abeg 🙏🏾"
+    ]
+   },
+   {
+    "id": "TY3",
+    "who": "a",
+    "k": "typ",
+    "t": 29.1679,
+    "end": 29.7036
+   },
+   {
+    "id": "A4",
+    "who": "a",
+    "t": 29.7036,
+    "lines": [
+     "I can't do 30, but I can do",
+     "₦32,000 for you. That's my",
+     "best price 🤝🏾"
+    ]
+   },
+   {
+    "id": "C5",
+    "who": "c",
+    "t": 33.1857,
+    "lines": [
+     "Deal! Can I pay by transfer?"
+    ]
+   },
+   {
+    "id": "TY4",
+    "who": "a",
+    "k": "typ",
+    "t": 33.7214,
+    "end": 34.2571
+   },
+   {
+    "id": "A5",
+    "who": "a",
+    "t": 34.2571,
+    "lines": [
+     "Of course! Please send your",
+     "delivery address 🏠"
+    ]
+   },
+   {
+    "id": "C6",
+    "who": "c",
+    "t": 35.3286,
+    "lines": [
+     "12 Admiralty Way,",
+     "Lekki Phase 1"
+    ]
+   },
+   {
+    "id": "TY5",
+    "who": "a",
+    "k": "typ",
+    "t": 35.8643,
+    "end": 36.4
+   },
+   {
+    "id": "A6",
+    "who": "a",
+    "t": 36.4,
+    "lines": [
+     "Thank you, Tobi! Your total is",
+     "₦34,500. Transfer to the",
+     "account below 👇🏾"
+    ]
+   },
+   {
+    "id": "ACC",
+    "who": "a",
+    "k": "acct",
+    "t": 36.9357
+   },
+   {
+    "id": "C7",
+    "who": "c",
+    "t": 39.0786,
+    "lines": [
+     "Sent! 🙏🏾"
+    ]
+   }
+  ],
+  "labels": [
+   {
+    "t0": 18.4,
+    "t1": 22.3,
+    "text": "Steps in for you.",
+    "chips": [
+     {
+      "t": "Replies as you, in your name"
+     }
+    ]
+   },
+   {
+    "t0": 22.5,
+    "t1": 26.1,
+    "text": "Knows your stock.",
+    "chips": [
+     {
+      "t": "Black · 6"
+     },
+     {
+      "t": "Tan · 3"
+     },
+     {
+      "t": "Brown · sold out",
+      "muted": 1
+     }
+    ]
+   },
+   {
+    "t0": 26.3,
+    "t1": 29.5,
+    "text": "Quotes delivery.",
+    "chips": [
+     {
+      "t": "Lagos · Lekki · ₦2,500"
+     }
+    ]
+   },
+   {
+    "t0": 29.7,
+    "t1": 36.1,
+    "text": "Negotiates for you.",
+    "chips": [
+     {
+      "t": "Your limit · 10% off"
+     },
+     {
+      "t": "Offer · ₦32,000",
+      "lime": 1,
+      "at": 30.2036
+     }
+    ]
+   },
+   {
+    "t0": 36.3,
+    "t1": 40.2,
+    "text": "Closes the sale.",
+    "chips": [
+     {
+      "t": "Your account · in your name",
+      "lime": 1
+     }
+    ]
+   }
+  ],
+  "end": 40.42
+ },
+ "s7": {
+  "whip": [
+   40.14,
+   40.4179
+  ],
+  "alert": 40.6857,
+  "capIn": 40.72,
+  "capOut": 42.7
+ },
+ "s8": {
+  "morph": [
+   42.8286,
+   43.3786
+  ],
+  "capIn": 43.1,
+  "capOut": 44.45
+ },
+ "s9": {
+  "railIn": 44.62,
+  "capIn": 44.75,
+  "capOut": 50.7,
+  "stops": [
+   44.9714,
+   46.0429,
+   47.1143,
+   48.1857,
+   49.2571
+  ],
+  "collapse": [
+   50.5964,
+   51.9357
+  ]
+ },
+ "s10": {
+  "logo": 51.9357,
+  "tagIn": 52.4714,
+  "move": [
+   54.0786,
+   54.778600000000004
+  ],
+  "amaka": [
+   54.3586,
+   55.028600000000004
+  ],
+  "cta": 54.6143,
+  "end": 57
+ },
+ "sfx": [
+  {
+   "t": 1.5786,
+   "name": "tap"
+  },
+  {
+   "t": 2.45,
+   "name": "swish_soft"
+  },
+  {
+   "t": 3.1857,
+   "name": "udu_low"
+  },
+  {
+   "t": 5.05,
+   "name": "talk_glide_up"
+  },
+  {
+   "t": 5.5964,
+   "name": "tape"
+  },
+  {
+   "t": 5.8643,
+   "name": "tick"
+  },
+  {
+   "t": 6.12,
+   "name": "talk_glide_up"
+  },
+  {
+   "t": 6.6679,
+   "name": "thud",
+   "v": 0.7
+  },
+  {
+   "t": 6.6679,
+   "name": "thud",
+   "v": 0.6
+  },
+  {
+   "t": 6.9357,
+   "name": "thud",
+   "v": 0.49999999999999994
+  },
+  {
+   "t": 7.19,
+   "name": "talk_glide_up"
+  },
+  {
+   "t": 7.2036,
+   "name": "tick"
+  },
+  {
+   "t": 8.0071,
+   "name": "slap"
+  },
+  {
+   "t": 8.275,
+   "name": "tick"
+  },
+  {
+   "t": 8.8,
+   "name": "talk_glide_down"
+  },
+  {
+   "t": 9.3464,
+   "name": "udu_low"
+  },
+  {
+   "t": 9.9,
+   "name": "typing",
+   "dur": 1.6999999999999993
+  },
+  {
+   "t": 11.7571,
+   "name": "dots"
+  },
+  {
+   "t": 11.95,
+   "name": "backspace",
+   "dur": 0.5500000000000007
+  },
+  {
+   "t": 12.8286,
+   "name": "ping_off",
+   "i": 0
+  },
+  {
+   "t": 13.0964,
+   "name": "ping_off",
+   "i": 1
+  },
+  {
+   "t": 13.3643,
+   "name": "ping_off",
+   "i": 2
+  },
+  {
+   "t": 13.9,
+   "name": "drop"
+  },
+  {
+   "t": 14.7036,
+   "name": "motif_amaka"
+  },
+  {
+   "t": 17,
+   "name": "swish_soft"
+  },
+  {
+   "t": 18.4,
+   "name": "chip"
+  },
+  {
+   "t": 18.7214,
+   "name": "udu_high"
+  },
+  {
+   "t": 20.8643,
+   "name": "udu_low"
+  },
+  {
+   "t": 22.4714,
+   "name": "udu_high"
+  },
+  {
+   "t": 22.5,
+   "name": "chip"
+  },
+  {
+   "t": 25.15,
+   "name": "udu_low"
+  },
+  {
+   "t": 26.3,
+   "name": "chip"
+  },
+  {
+   "t": 26.4893,
+   "name": "udu_high"
+  },
+  {
+   "t": 28.3643,
+   "name": "udu_low"
+  },
+  {
+   "t": 29.7,
+   "name": "chip"
+  },
+  {
+   "t": 29.7036,
+   "name": "udu_high"
+  },
+  {
+   "t": 33.1857,
+   "name": "udu_low"
+  },
+  {
+   "t": 34.2571,
+   "name": "udu_high"
+  },
+  {
+   "t": 35.3286,
+   "name": "udu_low"
+  },
+  {
+   "t": 36.3,
+   "name": "chip"
+  },
+  {
+   "t": 36.4,
+   "name": "udu_high"
+  },
+  {
+   "t": 36.9357,
+   "name": "udu_high"
+  },
+  {
+   "t": 39.0786,
+   "name": "udu_low"
+  },
+  {
+   "t": 40.14,
+   "name": "talk_glide_up"
+  },
+  {
+   "t": 40.6857,
+   "name": "alert"
+  },
+  {
+   "t": 42.8286,
+   "name": "swish_soft"
+  },
+  {
+   "t": 44.9714,
+   "name": "stop",
+   "i": 0
+  },
+  {
+   "t": 46.0429,
+   "name": "stop",
+   "i": 1
+  },
+  {
+   "t": 47.1143,
+   "name": "stop",
+   "i": 2
+  },
+  {
+   "t": 48.1857,
+   "name": "stop",
+   "i": 3
+  },
+  {
+   "t": 49.2571,
+   "name": "stop",
+   "i": 4
+  },
+  {
+   "t": 50.5964,
+   "name": "gather"
+  },
+  {
+   "t": 51.9357,
+   "name": "motif_selmo"
+  },
+  {
+   "t": 54.0786,
+   "name": "swish_soft"
+  },
+  {
+   "t": 54.6143,
+   "name": "tap"
+  }
+ ]
+}

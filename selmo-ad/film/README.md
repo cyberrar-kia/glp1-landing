@@ -1,0 +1,67 @@
+# Selmo · "Meet Amaka" (9:16 film)
+
+The film is code. Every frame is drawn by `FILM.draw(ctx, t)` as a pure function of time `t`, so any frame can be rendered exactly and any timing can be changed in one place.
+
+- **Master:** `../renders/selmo-amaka-9x16.mp4`, 1080×1920, 30 fps, 57.0 s, H.264 High, bt709, AAC 48 kHz, −14 LUFS.
+- **Everything here is original.** The score and sound effects are synthesized in `audio/`. The 3D props are rendered from `tools/props.html`. Amaka is the official image, rigged without redrawing her. Plus Jakarta Sans is under the OFL.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `timeline.js` | Every time used by the picture and the sound: scenes, captions, chat messages, cues. The music grid is 112 BPM, with the drop at 13.9 s. |
+| `src/film.js` | The ten scenes: actors, transitions and captions. |
+| `src/lib.js` | Brand tokens, easing, text and caption helpers. |
+| `src/amaka.js` | The Amaka WebGL rig: head tilt, presenting arm, braid sway, breathing, circular clip, bottom fade. |
+| `index.html` | Preview: the Play button and scrubber, `?t=12.5` to start at a given time, and `?render=1` to hide the UI. |
+| `audio/` | `dsp.py` (instruments) and `build.py` (score, SFX, mix and loudness). They read `audio/timeline.json`. |
+| `assets/` | The rigged Amaka, the prop renders and metadata, the logo tile and the fonts. |
+| `tools/` | Render, stills, timeline export, prop render and Amaka rig scripts. |
+
+## Run it
+
+These need Node 18+, ffmpeg, Python 3 with numpy, scipy and Pillow, and Playwright Chromium.
+
+```bash
+npm install
+```
+
+Preview at `http://localhost:8080/index.html`:
+
+```bash
+node -e "require('./tools/server').start('.', 8080).then(s => console.log(s.url))"
+```
+
+After any change to `timeline.js`, rebuild the sound. This writes `audio/out/{music,sfx,mix}.wav` and is deterministic (seeded):
+
+```bash
+node tools/export_timeline.js && python3 audio/build.py
+```
+
+Render the master. It takes about 8 minutes on 4 cores; `--samples` is the motion-blur sub-frame count for the whip transitions:
+
+```bash
+node tools/render.js --out ../renders/selmo-amaka-9x16.mp4 --samples 32 --workers 4 --audio audio/out/mix.wav
+```
+
+Render single frames for review:
+
+```bash
+node tools/stills.js /tmp/stills 13.9 17.4 51.9
+```
+
+Rebuild the assets, only if the sources change:
+
+```bash
+python3 tools/amaka_rig.py ../research/amaka/amaka-cutout-1024.png assets/amaka
+```
+
+```bash
+node tools/render_props.js
+```
+
+## Editing notes
+
+- **Captions, chat lines and their timing** are in `timeline.js` (`s6.msgs` holds the chat). Re-run the audio build after changing times, because typing, message and stop sounds follow the picture.
+- **Safe zones:** critical content sits within x 72–1008 and y 270–1248. Captions go in y 290–470, and the stage is y 500–1240.
+- **For a 16:9 version,** keep `timeline.js` and the audio, then re-lay out the actors in `film.js` for 1920×1080.
