@@ -20,11 +20,15 @@ body.render #ui{display:none}
 </style>
 </head><body>
 <canvas id="stage" width="1080" height="1920"></canvas>
-<div id="ui"><button id="play">Play</button><input id="scrub" type="range" min="0" max="53" step="0.0333" value="0"><span id="tc">0.00</span></div>
+<div id="ui"><button id="play">Play</button><input id="scrub" type="range" min="0" max="82.6" step="0.0333" value="0"><span id="tc">0.00</span></div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="src/three4.js"></script>
 <script src="vo/vo.js"></script>
 <script src="timeline.js"></script>
 <script src="src/lib.js"></script>
 <script src="src/amaka.js"></script>
+<script src="src/night.js"></script>
+<script src="src/ui4.js"></script>
 <script src="src/film.js"></script>
 <script>
 (() => {
@@ -42,6 +46,7 @@ body.render #ui{display:none}
       'assets/amaka/amaka-2048.png', 'assets/amaka/weights.png', 'assets/amaka/avatar.png', 'assets/logo-tile.png',
       'assets/props/box-plain.png', 'assets/props/box-taped.png', 'assets/props/box-labeled.png', ...BAGS.map(k => `assets/props/${k}.png`)].map(img));
     const meta = await (await fetch('assets/props/meta.json')).json();
+    if (!window.S3D) await new Promise((res, rej) => { window.addEventListener('s3d-ready', res, { once: true }); setTimeout(() => rej(new Error('three4.js did not load')), 20000); });
     const AM = new AmakaGL(amaka, wts);
     const bags = Object.fromEntries(BAGS.map((k, i) => [k, bagImgs[i]]));
     FILM.init({ avatar, logo, boxPlain, boxTaped, boxLabeled, bags }, AM, meta); window.AMK = AM;
@@ -52,7 +57,9 @@ body.render #ui{display:none}
   const W = 1080, H = 1920, SHUTTER = 0.5 / TL.fps;   // 180° shutter
   let acc = null;
   function frame(t, samples = 12) {
-    if (samples <= 1 || !FILM.needsBlur(t)) { FILM.draw(ctx, t); return 1; }
+    const want = FILM.needsBlur(t);                 // sub-frames this moment needs (fewer where 3D is drawn)
+    if (samples <= 1 || !want) { FILM.draw(ctx, t); return 1; }
+    samples = Math.min(samples, want);
     if (!acc) acc = new Float32Array(W * H * 4); else acc.fill(0);
     for (let i = 0; i < samples; i++) {
       FILM.draw(ctx, t - SHUTTER / 2 + SHUTTER * (i + .5) / samples);

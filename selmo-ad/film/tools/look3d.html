@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><body style="margin:0;background:#000">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="../src/lib.js"></script>
+<script src="../src/night.js"></script>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="../src/three4.js"></script>
+<script>
+// look-dev page for the 3D sets: tools/look3d.html?shot=bed
+window.addEventListener('s3d-ready', () => {
+  const c = document.getElementById('c'), ctx = c.getContext('2d');
+  const scr = document.createElement('canvas'); scr.width = 720; scr.height = 1600;
+  const s = scr.getContext('2d'); s.fillStyle = '#fff'; s.fillRect(0, 0, 720, 1600); s.fillStyle = '#C6F24E'; s.fillRect(0, 0, 720, 200);
+  s.font = '800 60px sans-serif'; s.fillStyle = '#0B1437'; s.fillText('Nkem Studio', 40, 300);
+  window.look = (shot, p = {}) => {
+    ctx.fillStyle = '#0B1437'; ctx.fillRect(0, 0, 1080, 1920);
+    const t0 = performance.now();
+    if (shot === 'bed') S3D.bedroom(ctx, Object.assign({ cam: { pos: [-0.35, 0.95, 0.75], look: [0.55, 0.5, -0.6], fov: 34 }, screen: scr, on: 0, buzz: -1, dawn: 0, focus: 0.5 }, p));
+    if (shot === 'room') NIGHT.draw(ctx, Object.assign({ screen: scr, on: 1, buzz: -1, dawn: 0, focus: 0 }, p));
+    if (shot === 'city') S3D.city(ctx, Object.assign({ u: 0.5 }, p));
+    if (shot === 'tobi') S3D.shopperPhone(ctx, Object.assign({ screen: scr, cam: { pos: [0, 0, 0.32], look: [0, 0, 0], fov: 30 }, rot: [-0.2, 0.25, 0.05] }, p));
+    if (shot === 'phones') S3D.channelPhones(ctx, Object.assign({ cam: { pos: [0, 0, 0.6], look: [0, 0, 0], fov: 30 }, phones: [0, 1, 2].map(i => ({ screen: scr, pos: [(i - 1) * 0.09, 0, -Math.abs(i - 1) * 0.03], rot: [0, (1 - i) * 0.3, 0] })) }, p));
+    return performance.now() - t0;
+  };
+  window.lookReady = true;
+});
+</script></body></html>
