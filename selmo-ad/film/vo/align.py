@@ -8,7 +8,7 @@ script = open(os.path.join(HERE, 'script.txt')).read().split('\n')
 heard = json.load(open(os.path.join(HERE, 'words.json')))['words']
 norm = lambda s: re.sub(r"[^a-z']", '', s.lower().replace('\u2019', "'"))
 # the transcriber writes US spellings; these are the same spoken word, so they may stand for the script's spelling
-SAME = {'favorite': 'favourite'}
+SAME = {'favorite': 'favourite', 'maca': 'maka'}   # maca: Scribe's spelling of ah-MAH-kah ("a maca") heard out of context
 normh = lambda s: SAME.get(norm(s), norm(s))
 out, i = [], 0
 for li, line in enumerate(l for l in script if l.strip()):

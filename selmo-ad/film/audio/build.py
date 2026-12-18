@@ -17,7 +17,7 @@ OUT = os.path.join(HERE, 'out')
 FOLEY = os.path.join(HERE, 'foley')
 os.makedirs(OUT, exist_ok=True)
 TL = json.load(open(os.path.join(HERE, 'timeline.json')))
-VO_FILE = os.path.join(HERE, '..', 'vo', 'narration_elevenlabs_v4_takeA.mp3')
+VO_FILE = os.path.join(HERE, '..', 'vo', 'narration_v4_final.flac')   # see vo/build_final.py
 DUR = TL['duration']
 BEAT = 60 / TL['bpm']
 S16 = BEAT / 4
@@ -35,7 +35,7 @@ def at(bar, step=0.0):
 def section(bar):
     for name, last in (('intro', -9), ('travel', -7), ('busy', -4), ('lost', -2), ('build', -1), ('reveal', 1), ('where', 2),
                        ('chat', 7), ('morning', 9), ('rise', 10), ('system', 18), ('gather', 21), ('fold', 22), ('more', 24),
-                       ('cta', 27)):
+                       ('cta', 29)):
         if bar <= last:
             return name
     return 'logo'
@@ -53,7 +53,7 @@ MAJOR = ['Abmaj9', 'Fm9', 'Dbmaj9', 'Eb69']       # from Amaka on
 
 
 def chord_at(bar):
-    if bar >= 28:
+    if bar >= 30:
         return 'Abmaj9'
     return MINOR[(bar + 12) % 4] if bar < 0 else MAJOR[bar % 4]
 
@@ -68,7 +68,7 @@ def build_music():
     LD = [(0, 0, 3), (3, 0, 2), (6, 7, 2), (10, 0, 2), (12, 12, 2), (14, 7, 2)]
     LD_LIGHT = [(0, 0, 3), (6, 7, 2), (10, 0, 2)]
     stop = LOGO - 0.03                                   # the CTA groove stops dead on the logo
-    for bar in range(-11, 31):
+    for bar in range(-11, 33):
         t0 = at(bar)
         if t0 > DUR:
             break
@@ -160,7 +160,7 @@ def build_music():
         if sec == 'more':
             hits = [(0, 7, 0.7), (8, 7, 0.6)]
         if sec == 'logo':
-            hits = [(0, 30, 0.7)] if bar == 28 else []
+            hits = [(0, 30, 0.7)] if bar == 30 else []
         for s, d, v in hits:
             x = at(bar, s)
             if on(x):
@@ -172,12 +172,12 @@ def build_music():
                 keys.add(marimba(hz(n), 0.45, 0.32), at(bar, i * 2), 0.07, -0.4 + 0.1 * i)
 
         # ---------------- pad
-        if sec in ('reveal', 'where', 'chat', 'morning', 'system', 'gather', 'more', 'cta') or bar == 28:
+        if sec in ('reveal', 'where', 'chat', 'morning', 'system', 'gather', 'more', 'cta') or bar == 30:
             pv = [hz(n) for n in voic] + [hz(root) * 2]
-            padb.add(pad(pv, (40 if bar == 28 else 16) * S16, att=0.25 if bar in (0, 11, 25) else 0.5, rel=3.2 if bar == 28 else 1.0,
+            padb.add(pad(pv, (40 if bar == 30 else 16) * S16, att=0.25 if bar in (0, 11, 25) else 0.5, rel=3.2 if bar == 30 else 1.0,
                          bright=2200 if sec in ('cta', 'logo') else 1600), t0, 0.28 if sec == 'chat' else 0.4)
         # ---------------- marimba counter-riff (keeps the chat and the platform moving)
-        if bar in (5, 6, 13, 14, 17, 18, 26, 27):
+        if bar in (5, 6, 13, 14, 17, 18, 26, 27, 28, 29):
             for s, n in [(2, 'Eb5'), (5, 'C5'), (8, 'Ab4'), (11, 'Bb4'), (14, 'C5')]:
                 if on(at(bar, s)):
                     keys.add(marimba(hz(n), 0.42, 0.3), at(bar, s), 0.085, 0.45)
@@ -405,18 +405,8 @@ def load_vo():
     x = np.frombuffer(r.stdout, np.float32).astype(np.float64)
     out = np.zeros(int(DUR * SR) + SR * 4)
     out[:len(x)] = x
-    # clip gain on the whispered opening, so it reads on a phone speaker: "It's midnight." +10 dB, the next line +5 dB
-    g = np.ones_like(out)
-    w = WORDS['words']
-
-    def span(i0, i1, db):
-        a, b = int((w[i0]['s'] - 0.06) * SR), int((w[i1]['e'] + 0.12) * SR)
-        g[a:b] = np.maximum(g[a:b], 10 ** (db / 20))
-    span(0, 1, 10)                                                         # "It's midnight."
-    k = next(i for i in range(2, len(w)) if w[i]['w'].endswith('.'))      # the next sentence
-    span(2, k, 5)
-    g = np.convolve(g, np.ones(int(0.04 * SR)) / int(0.04 * SR), 'same')       # no steps
-    return filt(out * g, 'hp', 70)
+    # the opening is now a full-voiced take (vo/build_final.py), so it needs no clip gain
+    return filt(out, 'hp', 70)
 
 
 def presence(vo):

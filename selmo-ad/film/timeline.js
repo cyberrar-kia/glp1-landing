@@ -21,7 +21,7 @@
   const b = k => +(DROP + k * BEAT).toFixed(4);                                       // beat k from the drop
 
   const TL = {
-    fps: 30, W: 1080, H: 1920, duration: 82.6,
+    fps: 30, W: 1080, H: 1920, duration: 86.63,
     bpm: BPM, beat: BEAT, drop: DROP, b,
 
     scenes: [
@@ -38,7 +38,7 @@
       { id: 'S10', name: 'One system', t0: s('Your online store,', 1), t1: s('So you can') },
       { id: 'S11', name: 'More time', t0: s('So you can'), t1: s('Ready to') - 0.3 },
       { id: 'S12', name: 'Sign up', t0: s('Ready to') - 0.3, t1: s('Selmo.', 3) - 0.25 },
-      { id: 'S13', name: 'Selmo', t0: s('Selmo.', 3) - 0.25, t1: 82.6 },
+      { id: 'S13', name: 'Selmo', t0: s('Selmo.', 3) - 0.25, t1: 86.63 },
     ],
 
     // ---- S1: 11:47 PM. Top: Tobi shopping on Nkem's store. Bottom: Nkem asleep. Then into Tobi's phone.
@@ -161,15 +161,16 @@
       items: [s('growing') + 0.15, s('your business.', 1) - 0.05, s('your business.', 1) + 0.25],
       out: [s('Ready to') - 0.45, s('Ready to') - 0.1],
     },
-    // ---- S12: the call to action (navy). Sign-up is primary; comment AMAKA is the secondary invitation.
+    // ---- S12: the call to action (navy). Sign-up is primary; comment AMAKA is the secondary invitation, said and shown.
     s12: {
       in: [s('Ready to') - 0.3, s('Ready to') + 0.15],
       l1: s('Ready to'), l2: s('Get started'), pill: s('Tap the'), arrow: s('button below.'),
-      comment: e('below.') - 0.1, out: [s('Selmo.', 3) - 0.3, s('Selmo.', 3) + 0.05],
+      comment: e('to get started.') + 0.15,   // the small reminder takes over as the spoken card leaves
+      out: [s('Selmo.', 3) - 0.3, s('Selmo.', 3) + 0.05],
       showComment: true,
     },
     // ---- S13: lockup (light). Visually distinct from the CTA.
-    s13: { logo: s('Selmo.', 3), tagA: s('Sell better') - 0.05, hl: s('automation.') + 0.05, url: e('automation.') + 0.3, end: 82.6 },
+    s13: { logo: s('Selmo.', 3), tagA: s('Sell better') - 0.05, hl: s('automation.') + 0.05, url: e('automation.') + 0.3, end: 86.63 },
   };
 
   // ---------------- subtitles: the approved script, exactly, in short cards; each word appears as it is spoken.
@@ -210,6 +211,7 @@
     { cta: 1, lines: ['Ready to run your', 'business smarter?'] },
     { cta: 1, lines: ['Get started', 'with Selmo today.'] },
     { cta: 1, lines: ['Tap the sign-up', 'button below.'] },
+    { cta: 1, lines: ['Or comment *AMAKA*', 'to get started.'] },
     { lockup: 1, lines: ['Selmo.'] },                                         // the logo says it
     { lockup: 1, lines: ['Sell better with', 'full business *automation.*'] }, // the tagline says it
   ];

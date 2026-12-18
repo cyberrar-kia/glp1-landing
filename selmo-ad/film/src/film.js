@@ -714,15 +714,15 @@ const FILM = (() => {
         const str = ln.map(w => w.w).join(' '); setFont(ctx, 84, 800); const full = ctx.measureText(str).width; let x = 540 - full / 2;
         ln.forEach(w => {
           const e = ep(t, w.s - .1, w.s + .3, E.out3), ww = tw(ctx, w.w + ' ', 84);
-          if (e > 0) { ctx.save(); ctx.globalAlpha = clamp(e * 1.6) * (1 - out); text(ctx, w.w, x, 610 + li * 96 + (1 - e) * 24 - out * 20, 84, { fill: /sign-up/.test(w.w) ? C.l : '#fff' }); ctx.restore(); }
+          if (e > 0) { ctx.save(); ctx.globalAlpha = clamp(e * 1.6) * (1 - out); text(ctx, w.w, x, 610 + li * 96 + (1 - e) * 24 - out * 20, 84, { fill: /sign-up|AMAKA/.test(w.w) ? C.l : '#fff' }); ctx.restore(); }
           x += ww;
         });
       });
     }
-    // secondary: comment AMAKA (on screen only)
+    // secondary: comment AMAKA (she says it; this stays as a reminder until the logo)
     if (s.showComment) {
       const ca = ep(t, s.comment, s.comment + .45);
-      if (ca > 0) { ctx.save(); ctx.globalAlpha = ca; rich(ctx, 'or comment *AMAKA* to learn more', 540, 960 + (1 - ca) * 16, 36, { an: 'center', wt: 600, fill: C.s7, hb: C.l, hf: C.m }); ctx.restore(); }
+      if (ca > 0) { ctx.save(); ctx.globalAlpha = ca; rich(ctx, 'or comment *AMAKA* to get started', 540, 960 + (1 - ca) * 16, 36, { an: 'center', wt: 600, fill: C.s7, hb: C.l, hf: C.m }); ctx.restore(); }
     }
     // the sign-up button is below the video: point to it, inside the safe area
     const pp = pop(t, s.pill, 14, .55);
