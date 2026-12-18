@@ -29,7 +29,7 @@ Each decision says what the film shows, and what it leaves out because Selmo's o
 
 **Film:** Nkem taps "Send out" on order #2048. The button shows a check, and the card says "A delivery partner
 is coming to pick it up", which is the site's own wording. The film invents no status such as "Pickup booked" or
-"Paid". The partners' names follow as plain text, with no logos. A route map then shows a rider going from Nkem
+"Paid". The five partners' logos follow, in white tiles as the home page shows them. A route map then shows a rider going from Nkem
 Studio to Lekki, with the motorbike sound timed to that route. A second arc leaves Nigeria with no city or
 partner attached to it. The film doesn't link any partner to local or international delivery, and it shows no
 partner-picker.
@@ -85,9 +85,16 @@ WhatsApp, the label can be switched to "WhatsApp" in one line.
 totals are the screenshot's own (₦1,500 fee, ₦36,500 total), and delivery is not ticked, as in the
 screenshot. **Please confirm the fee is right for a ₦35,000 item.**
 
-## 6. Partner names and logos
+## 6. Partner logos
 
-Names only. The film uses no logos for the partners, WhatsApp, Instagram or Paystack. Chat screens are
+The delivery scene shows the five courier logos exactly as useselmo.com shows them, at Selmo's request: GIG
+Logistics, Fez Delivery, AAJ Logistics, Terminal Africa and UPS, in that order, each in a white tile. The files are
+the site's own (`/couriers/gig.png`, `fez.svg`, `aaj.png`, `terminal.svg`, `ups.svg`), unaltered, in
+`film/assets/partners/`. **Check that Selmo's agreements allow these logos in paid ads, not only on the website.**
+This matters most for UPS, a global brand that guards its shield closely. If any partner doesn't allow it, delete its
+file from the list in `film/index.html` and re-render.
+
+No other third-party logos appear: WhatsApp, Instagram and Paystack are named in text only. Chat screens are
 drawn in Selmo's style, not copied from those apps.
 
 ## Licences

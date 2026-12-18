@@ -1,6 +1,6 @@
 /* Selmo's interfaces, redrawn for the film from the product's own screens and the site's interface cards
    (fonts, card style, wording and numbers as Selmo shows them). Each function draws one screen or panel into
-   a canvas from a plain state object; film.js decides the state from t. Navy/lime only; no third-party logos. */
+   a canvas from a plain state object; film.js decides the state from t. Navy/lime only; the only third-party logos are the five courier logos useselmo.com shows. */
 const UI = (() => {
   let A = null, PM = null;
   const cache = new Map();
@@ -469,15 +469,18 @@ const UI = (() => {
   }
   function partnersPanel(s) {
     const S = surf('partners', 820, 300, 1.6), c = S.ctx, w = 820, h = 300;
-    fillRR(c, 0, 0, w, h, 34, '#fff');
+    // the five courier logos exactly as useselmo.com shows them: each in a white tile, in the site's order
+    fillRR(c, 0, 0, w, h, 34, C.st);
     text(c, 'YOUR LOGISTICS PARTNERS', 44, 66, 18, { wt: 700, fill: C.s5, ls: 1.5 });
-    const P = ['GIG Logistics', 'Fez Delivery', 'AAJ Logistics', 'Terminal Africa', 'UPS'];
-    let x = 44, y = 96;
-    P.forEach((p, i) => {
-      setFont(c, 22, 700, 0); const pw = c.measureText(p).width + 44;
-      if (x + pw > w - 44) { x = 44; y += 74; }
-      const a = clamp((s.n || 0) * 6 - i); if (a > 0) { c.save(); c.globalAlpha = clamp(a * 1.5); c.translate(0, (1 - E.out3(a)) * 14); fillRR(c, x, y, pw, 58, 29, C.st); stroke(c, x, y, pw, 58, 29, C.s2, 2); text(c, p, x + 22, y + 37, 22, { wt: 700, ls: 0 }); c.restore(); }
-      x += pw + 12;
+    const L = A.partners || [], T = 138, G = 11, x0 = (w - 5 * T - 4 * G) / 2, y = 104, px = 13, py = 22;
+    L.forEach((im, i) => {
+      const a = clamp((s.n || 0) * 6 - i); if (a <= 0) return;
+      const x = x0 + i * (T + G);
+      c.save(); c.globalAlpha = clamp(a * 1.5); c.translate(0, (1 - E.out3(a)) * 14);
+      shadow(c, .5, .4); fillRR(c, x, y, T, T, 26, '#fff'); shadow(c, 0); stroke(c, x, y, T, T, 26, C.s2, 2);
+      const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, k = Math.min((T - 2 * px) / iw, (T - 2 * py) / ih);
+      c.drawImage(im, x + (T - iw * k) / 2, y + (T - ih * k) / 2, iw * k, ih * k);
+      c.restore();
     });
     return S.c;
   }

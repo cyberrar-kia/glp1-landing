@@ -45,11 +45,13 @@ body.render #ui{display:none}
     const [amaka, wts, avatar, logo, boxPlain, boxTaped, boxLabeled, ...bagImgs] = await Promise.all([
       'assets/amaka/amaka-2048.png', 'assets/amaka/weights.png', 'assets/amaka/avatar.png', 'assets/logo-tile.png',
       'assets/props/box-plain.png', 'assets/props/box-taped.png', 'assets/props/box-labeled.png', ...BAGS.map(k => `assets/props/${k}.png`)].map(img));
+    // courier logos as useselmo.com shows them (GIG Logistics, Fez Delivery, AAJ Logistics, Terminal Africa, UPS)
+    const partners = await Promise.all(['gig.png', 'fez.svg', 'aaj.png', 'terminal.svg', 'ups.svg'].map(f => img('assets/partners/' + f)));
     const meta = await (await fetch('assets/props/meta.json')).json();
     if (!window.S3D) await new Promise((res, rej) => { window.addEventListener('s3d-ready', res, { once: true }); setTimeout(() => rej(new Error('three4.js did not load')), 20000); });
     const AM = new AmakaGL(amaka, wts);
     const bags = Object.fromEntries(BAGS.map((k, i) => [k, bagImgs[i]]));
-    FILM.init({ avatar, logo, boxPlain, boxTaped, boxLabeled, bags }, AM, meta); window.AMK = AM;
+    FILM.init({ avatar, logo, boxPlain, boxTaped, boxLabeled, bags, partners }, AM, meta); window.AMK = AM;
     // warm the emoji font
     ctx.font = '40px "Noto Color Emoji"'; ctx.fillText('🙏🏾👌🏾🤝🏾🙌🏾👇🏾🎉', 0, -100);
     return true;

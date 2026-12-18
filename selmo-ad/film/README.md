@@ -22,7 +22,7 @@ The film is code. Every frame is drawn by `FILM.draw(ctx, t)` as a pure function
 | `src/amaka.js` | The Amaka WebGL rig: head tilt, presenting arm, braid sway, breathing, circular clip, bottom fade. |
 | `index.html` | Preview: the Play button and scrubber, `?t=12.5` to start at a given time, and `?render=1` to hide the UI. |
 | `audio/` | `dsp.py` (instruments) and `build.py` (score, foley placement, synthesized sounds, narration, ducking, mix and loudness). They read `audio/timeline.json` and `audio/foley/`. `audio/stems/` keeps the delivered stems as FLAC: `vo`, `music` (ducked), `sfx` and `mix_master`. |
-| `assets/` | The rigged Amaka, the prop renders and metadata, the logo tile and the fonts. |
+| `assets/` | The rigged Amaka, the prop renders and metadata, the logo tile, the five courier logos from useselmo.com (`partners/`) and the fonts. |
 | `tools/` | Render, stills, timeline export, prop render and Amaka rig scripts. |
 
 ## Run it
