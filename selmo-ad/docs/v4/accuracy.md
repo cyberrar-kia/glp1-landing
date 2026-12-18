@@ -27,9 +27,12 @@ Each decision says what the film shows, and what it leaves out because Selmo's o
 - **Not stated anywhere:** which partner handles local and which handles international delivery, or
   whether the merchant chooses the partner. The wording ("One of our delivery partners") says Selmo assigns it.
 
-**Film:** "Send out" → "Pickup booked" → a rider collects from Nkem's studio. One route is local, and one
-arc leaves Nigeria with no city or partner attached to it. Partner names appear as plain text, with no logos.
-The film doesn't link any partner to local or international delivery, and it shows no partner-picker.
+**Film:** Nkem taps "Send out" on order #2048. The button shows a check, and the card says "A delivery partner
+is coming to pick it up", which is the site's own wording. The film invents no status such as "Pickup booked" or
+"Paid". The partners' names follow as plain text, with no logos. A route map then shows a rider going from Nkem
+Studio to Lekki, with the motorbike sound timed to that route. A second arc leaves Nigeria with no city or
+partner attached to it. The film doesn't link any partner to local or international delivery, and it shows no
+partner-picker.
 
 ## 3. Stock drops after a paid order: confirmed
 
@@ -42,7 +45,8 @@ The film doesn't link any partner to local or international delivery, and it sho
 
 **Film:** after Tobi's paid order, the Black Èkó Tote goes from 6 left to 5 left. The inventory scene shows
 only what the inventory page is described as having: stock left, units sold, revenue, a date-range switch,
-"Most bought" and a sale log.
+"Most bought" and a sale log. The log has one online-store sale and one sale recorded on Selmo's POS, which
+the FAQ describes. The film shows no "Sold out" label and no "in person" channel.
 
 ## 4. Customer-side payment experience: partly confirmed
 
@@ -53,9 +57,14 @@ only what the inventory page is described as having: stock left, units sold, rev
 - **Not published:** the screen the customer sees after paying.
 
 **Film:** the customer gets the payment link card ("Secure checkout · Powered by Paystack") with card,
-transfer and USSD. Payment success is shown only where Selmo documents it: the merchant's WhatsApp order
-alert ("New order 🎉 ₦34,500 · 1× Èkó Tote · Tobi A.") and the wallet. The film shows no customer receipt
+transfer and USSD. Payment success is shown only where Selmo documents it: the merchant's order alert
+("New order 🎉 ₦34,500 · 1× Èkó Tote · Tobi A.") and the wallet. The film shows no customer receipt
 screen and no account number.
+
+**To confirm:** Selmo's site shows this alert in two forms: as "WhatsApp · now" cards (the "WhatsApp order
+alerts" feature: "you get a WhatsApp message with what they bought") and as a "Selmo · now" card. The film
+uses the "Selmo · now" form, on the lock screen at 7:00 AM and over the checkout. If merchants only get it on
+WhatsApp, the label can be switched to "WhatsApp" in one line.
 
 ## 5. Invoice and payment-link workflow: confirmed, from a real product screenshot
 
@@ -84,8 +93,11 @@ drawn in Selmo's style, not copied from those apps.
 ## Licences
 
 - **Narration:** ElevenLabs on a paid plan (commercial licence).
-- **Sound effects:** ElevenLabs on a paid plan. Paid plans include commercial use; standalone resale of
-  sound files is excluded.
+- **Sound effects:** twelve real-world sounds were generated with ElevenLabs Sound Effects (eleven_text_to_sound_v3)
+  on the account's paid Starter plan: room tone, the city at night, a phone buzz, typing, the boutique, a tote,
+  packing tape, a label, morning birds and a motorbike. Paid plans include commercial use; standalone resale of
+  sound files is excluded. `film/audio/foley/sources.json` records each prompt and generation ID. Interface and
+  brand sounds (Amaka's motif, the Selmo sign-off) are synthesized in `film/audio`.
 - **Music:** the score is original and synthesized in `film/audio`. ElevenLabs Music is not used: the Eleven
   Music v1 terms list advertising and paid or sponsored content as excluded on the Starter plan.
   The current rights table could not be read from here.
