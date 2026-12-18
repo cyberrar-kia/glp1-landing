@@ -2,212 +2,198 @@
  "fps": 30,
  "W": 1080,
  "H": 1920,
- "duration": 57,
+ "duration": 53,
  "bpm": 112,
  "beat": 0.5357142857142857,
- "drop": 13.9,
+ "drop": 21.4286,
  "scenes": [
   {
    "id": "S1",
-   "name": "Website",
+   "name": "The store",
    "t0": 0,
-   "t1": 3
+   "t1": 3.3
   },
   {
    "id": "S2",
-   "name": "They want to ask",
-   "t0": 3,
-   "t1": 5.33
+   "name": "One message",
+   "t0": 3.3,
+   "t1": 5.15
   },
   {
    "id": "S3",
    "name": "You are busy",
-   "t0": 5.33,
-   "t1": 9.08
+   "t0": 5.15,
+   "t1": 14.85
   },
   {
    "id": "S4",
-   "name": "They are leaving",
-   "t0": 9.08,
-   "t1": 12.56
+   "name": "The sale slips",
+   "t0": 14.85,
+   "t1": 19.55
   },
   {
    "id": "S5",
    "name": "Meet Amaka",
-   "t0": 12.56,
-   "t1": 17.6
+   "t0": 19.55,
+   "t1": 24.45
   },
   {
    "id": "S6",
    "name": "Amaka sells",
-   "t0": 17.6,
-   "t1": 40.42
+   "t0": 24.45,
+   "t1": 33.3
   },
   {
    "id": "S7",
-   "name": "Made the sale",
-   "t0": 40.42,
-   "t1": 42.84
+   "name": "New order",
+   "t0": 33.3,
+   "t1": 34.3
   },
   {
    "id": "S8",
-   "name": "Just the beginning",
-   "t0": 42.84,
-   "t1": 44.62
+   "name": "Doesn't stop there",
+   "t0": 34.3,
+   "t1": 35.9
   },
   {
    "id": "S9",
    "name": "One system",
-   "t0": 44.62,
-   "t1": 51.94
+   "t0": 35.9,
+   "t1": 42.2
   },
   {
    "id": "S10",
+   "name": "More time",
+   "t0": 42.2,
+   "t1": 47.1429
+  },
+  {
+   "id": "S11",
    "name": "Selmo",
-   "t0": 51.94,
-   "t1": 57
+   "t0": 47.1429,
+   "t1": 53
   }
  ],
  "s1": {
-  "capIn": 0.06,
-  "capOut": 2.45,
-  "tap": 1.5786,
-  "flyA": 2.35,
-  "flyB": 3.05
+  "scroll": [
+   0.05,
+   0.95
+  ],
+  "tapTile": 0.98,
+  "open": [
+   1.05,
+   1.6
+  ],
+  "tap": 2.3,
+  "flyA": 2.62,
+  "flyB": 3.3
  },
  "s2": {
-  "capIn": 3.15,
-  "capOut": 5,
-  "m1": 3.1857
+  "m1": 3
  },
  "s3": {
   "whipIn": [
-   5.05,
-   5.3286
+   5.15,
+   5.75
+  ],
+  "tape": [
+   8.24,
+   8.690000000000001
   ],
   "whips": [
    [
-    6.12,
-    6.4
+    8.979999999999999,
+    9.379999999999999
    ],
    [
-    7.19,
-    7.4714
+    10,
+    10.4
    ]
   ],
-  "tape": [
-   5.5964,
-   5.9964
-  ],
   "totes": [
-   6.6679,
-   6.6679,
-   6.9357
+   9.649999999999999,
+   9.79,
+   9.93
   ],
-  "label": 8.0071,
+  "label": 10.93,
+  "pull": [
+   11.56,
+   12.61
+  ],
+  "push": [
+   13.74,
+   14.879999999999999
+  ],
   "badge": [
    [
-    5.8643,
+    6.67,
     2
    ],
    [
-    7.2036,
+    10,
     4
    ],
    [
-    8.275,
+    11.18,
     7
-   ]
-  ],
-  "capIn": 5.42,
-  "lines": [
-   [
-    5.42,
-    "Packing orders."
    ],
    [
-    6.26,
-    "Restocking."
-   ],
-   [
-    7.33,
-    "Sorting deliveries."
+    12.299999999999999,
+    11
    ]
   ],
-  "capOut": 8.86
+  "hello": 14.56
  },
  "s4": {
   "whipBack": [
-   8.8,
-   9.0786
+   14.83,
+   15.28
   ],
-  "m2": 9.3464,
-  "capIn": 9.5,
-  "capOut": 12.4,
-  "typeA": 9.9,
-  "typeB": 11.6,
+  "m2": 15.299999999999999,
+  "typeA": 15.629999999999999,
+  "typeB": 16.52,
   "text": "Ok never mind, I'll just check anoth",
-  "dimA": 10.05,
-  "dimB": 10.75,
-  "dots": 11.7571,
-  "backA": 11.95,
-  "backB": 12.5
+  "dimA": 15.959000000000001,
+  "dimB": 16.76,
+  "dots": 17.6,
+  "backA": 18.25,
+  "backB": 18.98
  },
  "s5": {
   "push": [
-   12.56,
-   13.05
+   19.55,
+   20.1
   ],
   "pings": [
-   12.8286,
-   13.0964,
-   13.3643
+   20.625,
+   20.8929,
+   21.1607
   ],
-  "disc": 13.9,
+  "disc": 21.4286,
   "rise": [
-   14.1,
-   14.75
+   21.62,
+   22.27
   ],
-  "words": [
-   [
-    14.4357,
-    "Meet"
-   ],
-   [
-    14.7036,
-    "Amaka,"
-   ],
-   [
-    15.5071,
-    "your"
-   ],
-   [
-    15.775,
-    "AI sales agent."
-   ]
-  ],
-  "hl": 15.855,
-  "gesture": 14.7036,
+  "gesture": 21.82,
   "shrink": [
-   17,
-   17.75
+   23.84,
+   24.439999999999998
   ]
  },
  "s6": {
-  "cardIn": 17,
+  "cardIn": 23.84,
   "msgs": [
    {
     "id": "TY0",
     "who": "a",
     "k": "typ",
-    "t": 17.75,
-    "end": 18.7214
+    "t": 17.6,
+    "end": 24.5
    },
    {
     "id": "A1",
     "who": "a",
-    "t": 18.7214,
-    "tm": "2:21 PM",
+    "t": 24.5,
     "lines": [
      "Hi Tobi! So sorry for the wait 🙏🏾",
      "Yes, it's still available."
@@ -216,59 +202,49 @@
    {
     "id": "C2",
     "who": "c",
-    "t": 20.8643,
+    "t": 25.26,
     "lines": [
      "Do you have it in brown?",
-     "Will my laptop fit?"
+     "And how much to Lekki?"
     ]
    },
    {
     "id": "TY1",
     "who": "a",
     "k": "typ",
-    "t": 21.9357,
-    "end": 22.4714
+    "t": 25.71,
+    "end": 26.12
    },
    {
     "id": "A2",
     "who": "a",
-    "t": 22.4714,
+    "t": 26.12,
     "lines": [
      "Brown just sold out, but black",
-     "and tan are in stock. And yes,",
-     "it fits a 15-inch laptop 👌🏾"
-    ]
-   },
-   {
-    "id": "C3",
-    "who": "c",
-    "t": 25.15,
-    "lines": [
-     "Ok, black. How much is",
-     "delivery to Lekki?"
+     "and tan are in stock 👌🏾"
     ]
    },
    {
     "id": "TY2",
     "who": "a",
     "k": "typ",
-    "t": 25.9536,
-    "end": 26.4893
+    "t": 26.970000000000002,
+    "end": 27.62
    },
    {
     "id": "A3",
     "who": "a",
-    "t": 26.4893,
+    "t": 27.62,
     "lines": [
      "Delivery to Lekki is ₦2,500."
     ]
    },
    {
-    "id": "C4",
+    "id": "C3",
     "who": "c",
-    "t": 28.3643,
+    "t": 28.57,
     "lines": [
-     "35k is too much o.",
+     "Black. But 35k is too much o",
      "Do 30 for me abeg 🙏🏾"
     ]
    },
@@ -276,431 +252,1402 @@
     "id": "TY3",
     "who": "a",
     "k": "typ",
-    "t": 29.1679,
-    "end": 29.7036
+    "t": 28.75,
+    "end": 29.25
    },
    {
     "id": "A4",
     "who": "a",
-    "t": 29.7036,
+    "t": 29.25,
     "lines": [
      "I can't do 30, but I can do",
-     "₦32,000 for you. That's my",
-     "best price 🤝🏾"
+     "₦32,000. That's my best price 🤝🏾"
     ]
    },
    {
-    "id": "C5",
+    "id": "C4",
     "who": "c",
-    "t": 33.1857,
+    "t": 30.79,
     "lines": [
-     "Deal! Can I pay by transfer?"
+     "Deal! 🙌🏾"
     ]
    },
    {
     "id": "TY4",
     "who": "a",
     "k": "typ",
-    "t": 33.7214,
-    "end": 34.2571
+    "t": 31.14,
+    "end": 31.56
    },
    {
     "id": "A5",
     "who": "a",
-    "t": 34.2571,
+    "t": 31.56,
     "lines": [
-     "Of course! Please send your",
-     "delivery address 🏠"
+     "Here's your payment link 👇🏾"
     ]
    },
    {
-    "id": "C6",
-    "who": "c",
-    "t": 35.3286,
-    "lines": [
-     "12 Admiralty Way,",
-     "Lekki Phase 1"
-    ]
-   },
-   {
-    "id": "TY5",
+    "id": "PAY",
     "who": "a",
-    "k": "typ",
-    "t": 35.8643,
-    "end": 36.4
-   },
-   {
-    "id": "A6",
-    "who": "a",
-    "t": 36.4,
-    "lines": [
-     "Thank you, Tobi! Your total is",
-     "₦34,500. Transfer to the",
-     "account below 👇🏾"
-    ]
-   },
-   {
-    "id": "ACC",
-    "who": "a",
-    "k": "acct",
-    "t": 36.9357
-   },
-   {
-    "id": "C7",
-    "who": "c",
-    "t": 39.0786,
-    "lines": [
-     "Sent! 🙏🏾"
-    ]
+    "k": "pay",
+    "t": 32.059
    }
   ],
-  "labels": [
-   {
-    "t0": 18.4,
-    "t1": 22.3,
-    "text": "Steps in for you.",
-    "chips": [
-     {
-      "t": "Replies as you, in your name"
-     }
-    ]
-   },
-   {
-    "t0": 22.5,
-    "t1": 26.1,
-    "text": "Knows your stock.",
-    "chips": [
-     {
-      "t": "Black · 6"
-     },
-     {
-      "t": "Tan · 3"
-     },
-     {
-      "t": "Brown · sold out",
-      "muted": 1
-     }
-    ]
-   },
-   {
-    "t0": 26.3,
-    "t1": 29.5,
-    "text": "Quotes delivery.",
-    "chips": [
-     {
-      "t": "Lagos · Lekki · ₦2,500"
-     }
-    ]
-   },
-   {
-    "t0": 29.7,
-    "t1": 36.1,
-    "text": "Negotiates for you.",
-    "chips": [
-     {
-      "t": "Your limit · 10% off"
-     },
-     {
-      "t": "Offer · ₦32,000",
-      "lime": 1,
-      "at": 30.2036
-     }
-    ]
-   },
-   {
-    "t0": 36.3,
-    "t1": 40.2,
-    "text": "Closes the sale.",
-    "chips": [
-     {
-      "t": "Your account · in your name",
-      "lime": 1
-     }
-    ]
-   }
+  "price": {
+   "list": 35000,
+   "floor": 31500,
+   "ask": 30000,
+   "offer": 32000,
+   "delivery": 2500
+  },
+  "limit": [
+   30.29,
+   31.34
   ],
-  "end": 40.42
+  "payTap": 33.010000000000005,
+  "end": 33.9
  },
  "s7": {
   "whip": [
-   40.14,
-   40.4179
+   33.260000000000005,
+   33.68
   ],
-  "alert": 40.6857,
-  "capIn": 40.72,
-  "capOut": 42.7
+  "alert": 33.73
  },
  "s8": {
   "morph": [
-   42.8286,
-   43.3786
-  ],
-  "capIn": 43.1,
-  "capOut": 44.45
+   34.290000000000006,
+   34.89
+  ]
  },
  "s9": {
-  "railIn": 44.62,
-  "capIn": 44.75,
-  "capOut": 50.7,
+  "railIn": 34.96,
   "stops": [
-   44.9714,
-   46.0429,
-   47.1143,
-   48.1857,
-   49.2571
+   36.14,
+   37.16,
+   38.02,
+   38.6,
+   39.3
+  ],
+  "together": [
+   40.08,
+   41.06
   ],
   "collapse": [
-   50.5964,
-   51.9357
+   41.06,
+   41.910000000000004
   ]
  },
  "s10": {
-  "logo": 51.9357,
-  "tagIn": 52.4714,
-  "move": [
-   54.0786,
-   54.778600000000004
+  "dayIn": [
+   42.01,
+   42.88
   ],
-  "amaka": [
-   54.3586,
-   55.028600000000004
+  "fold": [
+   43.1,
+   43.6,
+   44.37
   ],
-  "cta": 54.6143,
-  "end": 57
+  "grow": [
+   44.96,
+   45.93
+  ],
+  "items": [
+   45.83,
+   45.99,
+   46.29
+  ],
+  "out": [
+   46.6429,
+   47.1429
+  ]
  },
+ "s11": {
+  "logo": 47.1429,
+  "tagA": 48.050000000000004,
+  "tagB": 49.010000000000005,
+  "hl": 49.88,
+  "url": 50.71,
+  "end": 53
+ },
+ "subs": [
+  {
+   "lines": [
+    [
+     {
+      "w": "Your",
+      "s": 0.12,
+      "e": 0.22,
+      "hl": false
+     },
+     {
+      "w": "next",
+      "s": 0.36,
+      "e": 0.6,
+      "hl": false
+     },
+     {
+      "w": "customer",
+      "s": 0.66,
+      "e": 1.12,
+      "hl": false
+     },
+     {
+      "w": "could",
+      "s": 1.2,
+      "e": 1.34,
+      "hl": false
+     },
+     {
+      "w": "be",
+      "s": 1.38,
+      "e": 1.5,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "one",
+      "s": 1.7,
+      "e": 1.9,
+      "hl": false
+     },
+     {
+      "w": "message",
+      "s": 1.94,
+      "e": 2.24,
+      "hl": false
+     },
+     {
+      "w": "away",
+      "s": 2.3,
+      "e": 2.52,
+      "hl": false
+     },
+     {
+      "w": "from",
+      "s": 2.58,
+      "e": 2.72,
+      "hl": false
+     },
+     {
+      "w": "buying.",
+      "s": 2.76,
+      "e": 3.18,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 0,
+   "t1": 3.3,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "But",
+      "s": 3.62,
+      "e": 3.78,
+      "hl": false
+     },
+     {
+      "w": "what",
+      "s": 4.019,
+      "e": 4.16,
+      "hl": false
+     },
+     {
+      "w": "happens",
+      "s": 4.2,
+      "e": 4.54,
+      "hl": false
+     },
+     {
+      "w": "when",
+      "s": 4.56,
+      "e": 4.66,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "that",
+      "s": 4.68,
+      "e": 4.78,
+      "hl": false
+     },
+     {
+      "w": "message",
+      "s": 4.84,
+      "e": 5.14,
+      "hl": false
+     },
+     {
+      "w": "comes",
+      "s": 5.2,
+      "e": 5.44,
+      "hl": false
+     },
+     {
+      "w": "in…",
+      "s": 5.54,
+      "e": 5.76,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 3.5,
+   "t1": 5.76,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "and",
+      "s": 6.08,
+      "e": 6.18,
+      "hl": false
+     },
+     {
+      "w": "you're",
+      "s": 6.22,
+      "e": 6.34,
+      "hl": false
+     },
+     {
+      "w": "too",
+      "s": 6.4,
+      "e": 6.56,
+      "hl": false
+     },
+     {
+      "w": "busy",
+      "s": 6.62,
+      "e": 6.84,
+      "hl": false
+     },
+     {
+      "w": "to",
+      "s": 6.9,
+      "e": 6.96,
+      "hl": false
+     },
+     {
+      "w": "reply?",
+      "s": 7.02,
+      "e": 7.56,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 5.96,
+   "t1": 7.699999999999999,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "You're",
+      "s": 8.02,
+      "e": 8.1,
+      "hl": false
+     },
+     {
+      "w": "managing",
+      "s": 8.14,
+      "e": 8.54,
+      "hl": false
+     },
+     {
+      "w": "orders.",
+      "s": 8.64,
+      "e": 9.14,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 7.8999999999999995,
+   "t1": 8.96,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Checking",
+      "s": 9.28,
+      "e": 9.6,
+      "hl": false
+     },
+     {
+      "w": "stock.",
+      "s": 9.7,
+      "e": 10.06,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 9.16,
+   "t1": 9.980000000000002,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Arranging",
+      "s": 10.3,
+      "e": 10.64,
+      "hl": false
+     },
+     {
+      "w": "deliveries.",
+      "s": 10.68,
+      "e": 11.32,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 10.180000000000001,
+   "t1": 11.340000000000002,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Running",
+      "s": 11.66,
+      "e": 11.94,
+      "hl": false
+     },
+     {
+      "w": "an",
+      "s": 11.98,
+      "e": 12.04,
+      "hl": false
+     },
+     {
+      "w": "entire",
+      "s": 12.1,
+      "e": 12.66,
+      "hl": false
+     },
+     {
+      "w": "business.",
+      "s": 12.74,
+      "e": 13.22,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 11.540000000000001,
+   "t1": 13.360000000000001,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "And",
+      "s": 13.68,
+      "e": 13.84,
+      "hl": false
+     },
+     {
+      "w": "somewhere",
+      "s": 13.94,
+      "e": 14.28,
+      "hl": false
+     },
+     {
+      "w": "in",
+      "s": 14.32,
+      "e": 14.4,
+      "hl": false
+     },
+     {
+      "w": "all",
+      "s": 14.46,
+      "e": 14.56,
+      "hl": false
+     },
+     {
+      "w": "that,",
+      "s": 14.62,
+      "e": 14.82,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "a",
+      "s": 15.18,
+      "e": 15.22,
+      "hl": false
+     },
+     {
+      "w": "potential",
+      "s": 15.26,
+      "e": 15.7,
+      "hl": false
+     },
+     {
+      "w": "sale",
+      "s": 15.78,
+      "e": 16.02,
+      "hl": false
+     },
+     {
+      "w": "gets",
+      "s": 16.059,
+      "e": 16.239,
+      "hl": false
+     },
+     {
+      "w": "lost.",
+      "s": 16.32,
+      "e": 16.76,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 13.56,
+   "t1": 17.060000000000002,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "What",
+      "s": 17.6,
+      "e": 17.7,
+      "hl": false
+     },
+     {
+      "w": "if",
+      "s": 17.76,
+      "e": 17.92,
+      "hl": false
+     },
+     {
+      "w": "your",
+      "s": 18,
+      "e": 18.2,
+      "hl": false
+     },
+     {
+      "w": "business",
+      "s": 18.26,
+      "e": 18.58,
+      "hl": false
+     },
+     {
+      "w": "could",
+      "s": 18.62,
+      "e": 18.74,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "respond,",
+      "s": 18.78,
+      "e": 19.26,
+      "hl": false
+     },
+     {
+      "w": "even",
+      "s": 19.6,
+      "e": 19.8,
+      "hl": false
+     },
+     {
+      "w": "when",
+      "s": 19.84,
+      "e": 19.98,
+      "hl": false
+     },
+     {
+      "w": "you",
+      "s": 20.04,
+      "e": 20.14,
+      "hl": false
+     },
+     {
+      "w": "can't?",
+      "s": 20.2,
+      "e": 20.58,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 17.48,
+   "t1": 20.88,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Meet",
+      "s": 21.46,
+      "e": 21.7,
+      "hl": false
+     },
+     {
+      "w": "Amaka.",
+      "s": 21.82,
+      "e": 22.22,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "Your",
+      "s": 22.66,
+      "e": 22.86,
+      "hl": false
+     },
+     {
+      "w": "AI",
+      "s": 22.96,
+      "e": 23.26,
+      "hl": true
+     },
+     {
+      "w": "sales",
+      "s": 23.38,
+      "e": 23.64,
+      "hl": true
+     },
+     {
+      "w": "agent.",
+      "s": 23.7,
+      "e": 24.04,
+      "hl": true
+     }
+    ]
+   ],
+   "t0": 21.34,
+   "t1": 24.12,
+   "big": true,
+   "ink": 1,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "She",
+      "s": 24.44,
+      "e": 24.56,
+      "hl": false
+     },
+     {
+      "w": "answers",
+      "s": 24.62,
+      "e": 24.9,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "customer",
+      "s": 24.96,
+      "e": 25.32,
+      "hl": false
+     },
+     {
+      "w": "questions,",
+      "s": 25.38,
+      "e": 25.98,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 24.32,
+   "t1": 25.8,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "checks",
+      "s": 26.12,
+      "e": 26.36,
+      "hl": false
+     },
+     {
+      "w": "product",
+      "s": 26.42,
+      "e": 26.7,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "availability,",
+      "s": 26.74,
+      "e": 27.42,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 26,
+   "t1": 27.3,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "calculates",
+      "s": 27.62,
+      "e": 28.08,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "delivery",
+      "s": 28.14,
+      "e": 28.54,
+      "hl": false
+     },
+     {
+      "w": "fees,",
+      "s": 28.66,
+      "e": 28.9,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 27.5,
+   "t1": 28.88,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "handles",
+      "s": 29.2,
+      "e": 29.46,
+      "hl": false
+     },
+     {
+      "w": "negotiations",
+      "s": 29.5,
+      "e": 30.28,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "within",
+      "s": 30.34,
+      "e": 30.68,
+      "hl": false
+     },
+     {
+      "w": "your",
+      "s": 30.72,
+      "e": 30.82,
+      "hl": false
+     },
+     {
+      "w": "limits,",
+      "s": 30.88,
+      "e": 31.26,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 29.08,
+   "t1": 31.24,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "and",
+      "s": 31.56,
+      "e": 31.8,
+      "hl": false
+     },
+     {
+      "w": "helps",
+      "s": 31.86,
+      "e": 32.1,
+      "hl": false
+     },
+     {
+      "w": "customers",
+      "s": 32.159,
+      "e": 32.619,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "complete",
+      "s": 32.68,
+      "e": 33.04,
+      "hl": false
+     },
+     {
+      "w": "their",
+      "s": 33.06,
+      "e": 33.2,
+      "hl": false
+     },
+     {
+      "w": "orders.",
+      "s": 33.26,
+      "e": 33.68,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 31.439999999999998,
+   "t1": 33.82,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "But",
+      "s": 34.14,
+      "e": 34.28,
+      "hl": false
+     },
+     {
+      "w": "Selmo",
+      "s": 34.34,
+      "e": 34.66,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "doesn't",
+      "s": 34.76,
+      "e": 34.98,
+      "hl": false
+     },
+     {
+      "w": "stop",
+      "s": 35.06,
+      "e": 35.3,
+      "hl": false
+     },
+     {
+      "w": "there.",
+      "s": 35.36,
+      "e": 35.58,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 34.02,
+   "t1": 35.62,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Your",
+      "s": 35.94,
+      "e": 36.06,
+      "hl": false
+     },
+     {
+      "w": "online",
+      "s": 36.14,
+      "e": 36.48,
+      "hl": false
+     },
+     {
+      "w": "store,",
+      "s": 36.58,
+      "e": 36.9,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "inventory,",
+      "s": 37.16,
+      "e": 37.78,
+      "hl": false
+     },
+     {
+      "w": "orders,",
+      "s": 38.02,
+      "e": 38.42,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 35.82,
+   "t1": 38.28,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "payments",
+      "s": 38.6,
+      "e": 38.96,
+      "hl": false
+     },
+     {
+      "w": "and",
+      "s": 39.12,
+      "e": 39.26,
+      "hl": false
+     },
+     {
+      "w": "delivery,",
+      "s": 39.3,
+      "e": 39.76,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 38.480000000000004,
+   "t1": 39.76,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "all",
+      "s": 40.08,
+      "e": 40.22,
+      "hl": false
+     },
+     {
+      "w": "working",
+      "s": 40.28,
+      "e": 40.54,
+      "hl": false
+     },
+     {
+      "w": "together",
+      "s": 40.6,
+      "e": 41.02,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "in",
+      "s": 41.06,
+      "e": 41.2,
+      "hl": false
+     },
+     {
+      "w": "one",
+      "s": 41.34,
+      "e": 41.48,
+      "hl": true
+     },
+     {
+      "w": "system.",
+      "s": 41.56,
+      "e": 41.96,
+      "hl": true
+     }
+    ]
+   ],
+   "t0": 39.96,
+   "t1": 42,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "So",
+      "s": 42.32,
+      "e": 42.42,
+      "hl": false
+     },
+     {
+      "w": "you",
+      "s": 42.46,
+      "e": 42.54,
+      "hl": false
+     },
+     {
+      "w": "can",
+      "s": 42.58,
+      "e": 42.7,
+      "hl": false
+     },
+     {
+      "w": "spend",
+      "s": 42.78,
+      "e": 43,
+      "hl": false
+     },
+     {
+      "w": "less",
+      "s": 43.1,
+      "e": 43.3,
+      "hl": false
+     },
+     {
+      "w": "time",
+      "s": 43.36,
+      "e": 43.54,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "managing",
+      "s": 43.6,
+      "e": 43.96,
+      "hl": false
+     },
+     {
+      "w": "the",
+      "s": 43.98,
+      "e": 44.08,
+      "hl": false
+     },
+     {
+      "w": "busywork,",
+      "s": 44.12,
+      "e": 44.64,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 42.2,
+   "t1": 44.54,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "and",
+      "s": 44.86,
+      "e": 44.98,
+      "hl": false
+     },
+     {
+      "w": "more",
+      "s": 45.06,
+      "e": 45.24,
+      "hl": false
+     },
+     {
+      "w": "time",
+      "s": 45.3,
+      "e": 45.54,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "growing",
+      "s": 45.68,
+      "e": 46,
+      "hl": false
+     },
+     {
+      "w": "your",
+      "s": 46.04,
+      "e": 46.14,
+      "hl": false
+     },
+     {
+      "w": "business.",
+      "s": 46.18,
+      "e": 46.66,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 44.74,
+   "t1": 46.94,
+   "big": false,
+   "lockup": false
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Selmo.",
+      "s": 47.26,
+      "e": 47.64,
+      "hl": false
+     }
+    ]
+   ],
+   "t0": 47.14,
+   "t1": 47.78,
+   "big": false,
+   "lockup": true
+  },
+  {
+   "lines": [
+    [
+     {
+      "w": "Sell",
+      "s": 48.1,
+      "e": 48.32,
+      "hl": false
+     },
+     {
+      "w": "better.",
+      "s": 48.38,
+      "e": 48.68,
+      "hl": false
+     }
+    ],
+    [
+     {
+      "w": "Full",
+      "s": 49.06,
+      "e": 49.28,
+      "hl": false
+     },
+     {
+      "w": "business",
+      "s": 49.34,
+      "e": 49.72,
+      "hl": false
+     },
+     {
+      "w": "automation.",
+      "s": 49.78,
+      "e": 50.36,
+      "hl": true
+     }
+    ]
+   ],
+   "t0": 47.980000000000004,
+   "t1": 50.66,
+   "big": false,
+   "lockup": true
+  }
+ ],
  "sfx": [
   {
-   "t": 1.5786,
+   "t": 0.98,
+   "name": "tap",
+   "v": 0.6
+  },
+  {
+   "t": 1.05,
+   "name": "swish_soft",
+   "v": 0.6
+  },
+  {
+   "t": 2.3,
    "name": "tap"
   },
   {
-   "t": 2.45,
+   "t": 2.72,
    "name": "swish_soft"
   },
   {
-   "t": 3.1857,
+   "t": 3,
    "name": "udu_low"
   },
   {
-   "t": 5.05,
+   "t": 5.15,
    "name": "talk_glide_up"
   },
   {
-   "t": 5.5964,
-   "name": "tape"
-  },
-  {
-   "t": 5.8643,
+   "t": 6.67,
    "name": "tick"
   },
   {
-   "t": 6.12,
+   "t": 8.24,
+   "name": "tape"
+  },
+  {
+   "t": 8.98,
    "name": "talk_glide_up"
   },
   {
-   "t": 6.6679,
+   "t": 9.65,
    "name": "thud",
    "v": 0.7
   },
   {
-   "t": 6.6679,
+   "t": 9.79,
    "name": "thud",
    "v": 0.6
   },
   {
-   "t": 6.9357,
+   "t": 9.93,
    "name": "thud",
    "v": 0.49999999999999994
   },
   {
-   "t": 7.19,
+   "t": 10,
    "name": "talk_glide_up"
   },
   {
-   "t": 7.2036,
+   "t": 10,
    "name": "tick"
   },
   {
-   "t": 8.0071,
+   "t": 10.93,
    "name": "slap"
   },
   {
-   "t": 8.275,
+   "t": 11.18,
    "name": "tick"
   },
   {
-   "t": 8.8,
+   "t": 11.56,
+   "name": "air_out"
+  },
+  {
+   "t": 12.3,
+   "name": "tick"
+  },
+  {
+   "t": 13.74,
+   "name": "air_in"
+  },
+  {
+   "t": 14.56,
+   "name": "udu_low",
+   "v": 0.55
+  },
+  {
+   "t": 14.83,
    "name": "talk_glide_down"
   },
   {
-   "t": 9.3464,
-   "name": "udu_low"
-  },
-  {
-   "t": 9.9,
+   "t": 15.63,
    "name": "typing",
-   "dur": 1.6999999999999993
+   "dur": 0.8900000000000006
   },
   {
-   "t": 11.7571,
+   "t": 17.6,
    "name": "dots"
   },
   {
-   "t": 11.95,
+   "t": 18.25,
    "name": "backspace",
-   "dur": 0.5500000000000007
+   "dur": 0.7300000000000004
   },
   {
-   "t": 12.8286,
+   "t": 19.55,
+   "name": "air_in"
+  },
+  {
+   "t": 20.625,
    "name": "ping_off",
    "i": 0
   },
   {
-   "t": 13.0964,
+   "t": 20.8929,
    "name": "ping_off",
    "i": 1
   },
   {
-   "t": 13.3643,
+   "t": 21.1607,
    "name": "ping_off",
    "i": 2
   },
   {
-   "t": 13.9,
+   "t": 21.4286,
    "name": "drop"
   },
   {
-   "t": 14.7036,
+   "t": 22.25,
    "name": "motif_amaka"
   },
   {
-   "t": 17,
+   "t": 23.84,
    "name": "swish_soft"
   },
   {
-   "t": 18.4,
+   "t": 24.5,
+   "name": "udu_high",
+   "v": 0.75
+  },
+  {
+   "t": 25.26,
+   "name": "udu_low",
+   "v": 0.75
+  },
+  {
+   "t": 26.12,
+   "name": "udu_high",
+   "v": 0.75
+  },
+  {
+   "t": 27.62,
+   "name": "udu_high",
+   "v": 0.75
+  },
+  {
+   "t": 28.57,
+   "name": "udu_low",
+   "v": 0.75
+  },
+  {
+   "t": 29.25,
+   "name": "udu_high",
+   "v": 0.75
+  },
+  {
+   "t": 30.49,
+   "name": "tick",
+   "v": 0.5
+  },
+  {
+   "t": 30.79,
+   "name": "udu_low",
+   "v": 0.75
+  },
+  {
+   "t": 31.56,
+   "name": "udu_high",
+   "v": 0.75
+  },
+  {
+   "t": 32.059,
    "name": "chip"
   },
   {
-   "t": 18.7214,
-   "name": "udu_high"
+   "t": 33.01,
+   "name": "tap"
   },
   {
-   "t": 20.8643,
-   "name": "udu_low"
-  },
-  {
-   "t": 22.4714,
-   "name": "udu_high"
-  },
-  {
-   "t": 22.5,
-   "name": "chip"
-  },
-  {
-   "t": 25.15,
-   "name": "udu_low"
-  },
-  {
-   "t": 26.3,
-   "name": "chip"
-  },
-  {
-   "t": 26.4893,
-   "name": "udu_high"
-  },
-  {
-   "t": 28.3643,
-   "name": "udu_low"
-  },
-  {
-   "t": 29.7,
-   "name": "chip"
-  },
-  {
-   "t": 29.7036,
-   "name": "udu_high"
-  },
-  {
-   "t": 33.1857,
-   "name": "udu_low"
-  },
-  {
-   "t": 34.2571,
-   "name": "udu_high"
-  },
-  {
-   "t": 35.3286,
-   "name": "udu_low"
-  },
-  {
-   "t": 36.3,
-   "name": "chip"
-  },
-  {
-   "t": 36.4,
-   "name": "udu_high"
-  },
-  {
-   "t": 36.9357,
-   "name": "udu_high"
-  },
-  {
-   "t": 39.0786,
-   "name": "udu_low"
-  },
-  {
-   "t": 40.14,
+   "t": 33.26,
    "name": "talk_glide_up"
   },
   {
-   "t": 40.6857,
+   "t": 33.73,
    "name": "alert"
   },
   {
-   "t": 42.8286,
+   "t": 34.29,
    "name": "swish_soft"
   },
   {
-   "t": 44.9714,
+   "t": 36.14,
    "name": "stop",
    "i": 0
   },
   {
-   "t": 46.0429,
+   "t": 37.16,
    "name": "stop",
    "i": 1
   },
   {
-   "t": 47.1143,
+   "t": 38.02,
    "name": "stop",
    "i": 2
   },
   {
-   "t": 48.1857,
+   "t": 38.6,
    "name": "stop",
    "i": 3
   },
   {
-   "t": 49.2571,
+   "t": 39.3,
    "name": "stop",
    "i": 4
   },
   {
-   "t": 50.5964,
+   "t": 40.08,
+   "name": "shimmer"
+  },
+  {
+   "t": 41.06,
    "name": "gather"
   },
   {
-   "t": 51.9357,
+   "t": 42.01,
+   "name": "swish_soft",
+   "v": 0.7
+  },
+  {
+   "t": 43.1,
+   "name": "fold",
+   "i": 0
+  },
+  {
+   "t": 43.6,
+   "name": "fold",
+   "i": 1
+  },
+  {
+   "t": 44.37,
+   "name": "fold",
+   "i": 2
+  },
+  {
+   "t": 44.96,
+   "name": "bloom"
+  },
+  {
+   "t": 45.83,
+   "name": "tick",
+   "v": 0.6
+  },
+  {
+   "t": 45.99,
+   "name": "tick",
+   "v": 0.6
+  },
+  {
+   "t": 46.29,
+   "name": "tick",
+   "v": 0.6
+  },
+  {
+   "t": 46.6429,
+   "name": "gather_short"
+  },
+  {
+   "t": 50.8929,
    "name": "motif_selmo"
-  },
-  {
-   "t": 54.0786,
-   "name": "swish_soft"
-  },
-  {
-   "t": 54.6143,
-   "name": "tap"
   }
  ]
 }

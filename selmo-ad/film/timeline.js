@@ -1,120 +1,183 @@
-/* Selmo · "Meet Amaka" · 9:16 master timeline.
+/* Selmo · "Meet Amaka" · 9:16 master timeline (v3, narration-led).
    Single source of truth for picture (index.html) and sound (audio/*.py reads timeline.json,
    written by `node tools/export_timeline.js`). Times are seconds.
-   Music grid: 112 BPM, the drop (Amaka's reveal) on a downbeat at 13.9 s.
-   Musically important hits are snapped to the eighth-note grid with q(). */
+   Picture is timed to the narration: vo/vo.js holds every word of the approved script with the time it is
+   spoken in the ElevenLabs take (measured by an independent transcription of the downloaded file).
+   Music grid: 112 BPM; the drop (Amaka's reveal) lands on "Meet", exactly ten bars after frame one. */
 (function (root) {
-  const BPM = 112, BEAT = 60 / BPM, HALF = BEAT / 2, DROP = 13.9;
-  const q = t => +(DROP + Math.round((t - DROP) / HALF) * HALF).toFixed(4);   // nearest eighth
-  const b = k => +(DROP + k * BEAT).toFixed(4);                              // beat k from the drop
+  const VO = typeof window !== 'undefined' ? Function('return VO')() : require('./vo/vo.js');   // vo.js loads first in the page
+  const BPM = 112, BEAT = 60 / BPM, DROP = +(40 * BEAT).toFixed(4);                 // 21.4286
+  const b = k => +(DROP + k * BEAT).toFixed(4);                                       // beat k from the drop
+  const norm = s => s.toLowerCase().replace(/[^a-z']/g, '');
+  // when a phrase of the script is spoken: V('Meet Amaka.') -> {s, e}; k picks the k-th occurrence
+  const V = (phrase, k = 0) => {
+    const p = phrase.split(/\s+/).map(norm), W = VO.words;
+    for (let i = 0; i + p.length <= W.length; i++) {
+      if (p.every((x, j) => norm(W[i + j].w) === x) && k-- === 0) return { s: W[i].s, e: W[i + p.length - 1].e, i };
+    }
+    throw new Error('not in narration: ' + phrase);
+  };
+  const s = (p, k) => V(p, k).s, e = (p, k) => V(p, k).e;
 
   const TL = {
-    fps: 30, W: 1080, H: 1920, duration: 57.0,
-    bpm: BPM, beat: BEAT, drop: DROP, q, b,
+    fps: 30, W: 1080, H: 1920, duration: 53.0,
+    bpm: BPM, beat: BEAT, drop: DROP, b,
 
     scenes: [
-      { id: 'S1', name: 'Website',            t0: 0.0,  t1: 3.0 },
-      { id: 'S2', name: 'They want to ask',   t0: 3.0,  t1: 5.33 },
-      { id: 'S3', name: 'You are busy',       t0: 5.33, t1: 9.08 },
-      { id: 'S4', name: 'They are leaving',   t0: 9.08, t1: 12.56 },
-      { id: 'S5', name: 'Meet Amaka',         t0: 12.56, t1: 17.6 },
-      { id: 'S6', name: 'Amaka sells',        t0: 17.6, t1: 40.42 },
-      { id: 'S7', name: 'Made the sale',      t0: 40.42, t1: 42.84 },
-      { id: 'S8', name: 'Just the beginning', t0: 42.84, t1: 44.62 },
-      { id: 'S9', name: 'One system',         t0: 44.62, t1: 51.94 },
-      { id: 'S10', name: 'Selmo',             t0: 51.94, t1: 57.0 },
+      { id: 'S1', name: 'The store',            t0: 0.0,   t1: 3.3 },
+      { id: 'S2', name: 'One message',          t0: 3.3,   t1: 5.15 },
+      { id: 'S3', name: 'You are busy',         t0: 5.15,  t1: 14.85 },
+      { id: 'S4', name: 'The sale slips',       t0: 14.85, t1: 19.55 },
+      { id: 'S5', name: 'Meet Amaka',           t0: 19.55, t1: 24.45 },
+      { id: 'S6', name: 'Amaka sells',          t0: 24.45, t1: 33.3 },
+      { id: 'S7', name: 'New order',            t0: 33.3,  t1: 34.3 },
+      { id: 'S8', name: "Doesn't stop there",   t0: 34.3,  t1: 35.9 },
+      { id: 'S9', name: 'One system',           t0: 35.9,  t1: 42.2 },
+      { id: 'S10', name: 'More time',           t0: 42.2,  t1: b(48) },
+      { id: 'S11', name: 'Selmo',               t0: b(48), t1: 53.0 },
     ],
 
-    // ---- S1 / S2
-    s1: { capIn: 0.06, capOut: 2.45, tap: q(1.6), flyA: 2.35, flyB: 3.05 },
-    s2: { capIn: 3.15, capOut: 5.0, m1: q(3.2) },
+    // ---- S1: the customer finds the bag on the store and shares it to the chat
+    s1: { scroll: [0.05, 0.95], tapTile: 0.98, open: [1.05, 1.6], tap: s('away'), flyA: 2.62, flyB: 3.3 },
+    // ---- S2: the message is on its way
+    s2: { m1: 3.0 },
 
-    // ---- S3: three stations, whips land on beats
+    // ---- S3: the seller's day. Whips land on the words, then a pull-back to the whole business
     s3: {
-      whipIn: [5.05, b(-16)],            // bubble -> banner, whip right into the seller's day
-      whips: [[6.12, b(-14)], [7.19, b(-12)]],
-      tape: [q(5.6), q(5.6) + 0.4],
-      totes: [q(6.66), q(6.8), q(6.94)],
-      label: q(8.0),
-      badge: [[q(5.86), 2], [q(7.07), 4], [q(8.27), 7]],
-      capIn: 5.42, lines: [[5.42, 'Packing orders.'], [6.26, 'Restocking.'], [7.33, 'Sorting deliveries.']], capOut: 8.86,
+      whipIn: [s('comes in') - 0.05, s('comes in') + 0.55],    // the message lands as a notification; whip into the day
+      tape: [s('managing') + 0.1, s('managing') + 0.55],
+      whips: [[s('Checking') - 0.3, s('Checking') + 0.1], [s('Arranging') - 0.3, s('Arranging') + 0.1]],
+      totes: [s('stock.') - 0.05, s('stock.') + 0.09, s('stock.') + 0.23],
+      label: s('deliveries.') + 0.25,
+      pull: [s('Running') - 0.1, s('Running') + 0.95],             // pull back: three jobs, one person
+      push: [s('somewhere') - 0.2, s('a potential') - 0.3],        // and somewhere in all that...
+      badge: [[s('busy') + 0.05, 2], [s('stock.') + 0.3, 4], [s('deliveries.') + 0.5, 7], [s('entire') + 0.2, 11]],
+      hello: s('all that,') + 0.1,                                 // Tobi follows up, unanswered
     },
 
     // ---- S4: the customer is about to leave
     s4: {
-      whipBack: [8.8, b(-9)],           // world whips back to the chat, banner becomes "Hello??"
-      m2: q(9.35), capIn: 9.5, capOut: 12.4,
-      typeA: 9.9, typeB: 11.6, text: "Ok never mind, I'll just check anoth",
-      dimA: 10.05, dimB: 10.75,
-      dots: q(11.75), backA: 11.95, backB: 12.5,
+      whipBack: [s('a potential') - 0.35, s('a potential') + 0.1],
+      m2: s('a potential') + 0.12,
+      typeA: s('sale') - 0.15, typeB: s('lost.') + 0.2, text: "Ok never mind, I'll just check anoth",
+      dimA: s('gets') - 0.1, dimB: e('lost.'),
+      dots: s('What if'),                                          // a reply starts: the business responds
+      backA: s('your business') + 0.25, backB: s('respond,') + 0.2,
     },
 
     // ---- S5: the reveal
     s5: {
-      push: [12.56, 13.05],
-      pings: [b(-2), b(-1.5), b(-1)],   // out-of-tune pings, then a breath, then the drop
-      disc: DROP, rise: [14.1, 14.75],
-      words: [[b(1), 'Meet'], [b(1.5), 'Amaka,'], [b(3), 'your'], [b(3.5), 'AI sales agent.']],
-      hl: b(3.5) + 0.08,
-      gesture: b(1.5),
-      shrink: [17.0, 17.75],
+      push: [s('even when') - 0.05, s('even when') + 0.5],
+      pings: [b(-1.5), b(-1), b(-0.5)],                            // out-of-tune pings in the breath, then the drop
+      disc: DROP, rise: [s('Amaka.') - 0.2, s('Amaka.') + 0.45],
+      gesture: s('Amaka.'),
+      shrink: [e('agent.') - 0.2, e('agent.') + 0.4],
     },
 
-    // ---- S6: the conversation. who: c = Tobi (customer), a = Amaka
+    // ---- S6: the conversation. who: c = Tobi (customer), a = Amaka. Replies land on the words that name them.
     s6: {
-      cardIn: 17.0,
+      cardIn: e('agent.') - 0.2,
       msgs: [
-        { id: 'TY0', who: 'a', k: 'typ', t: 17.75, end: q(18.6) },
-        { id: 'A1', who: 'a', t: q(18.6), tm: '2:21 PM', lines: ['Hi Tobi! So sorry for the wait 🙏🏾', "Yes, it's still available."] },
-        { id: 'C2', who: 'c', t: q(20.8), lines: ['Do you have it in brown?', 'Will my laptop fit?'] },
-        { id: 'TY1', who: 'a', k: 'typ', t: q(21.9), end: q(22.6) },
-        { id: 'A2', who: 'a', t: q(22.6), lines: ['Brown just sold out, but black', 'and tan are in stock. And yes,', 'it fits a 15-inch laptop 👌🏾'] },
-        { id: 'C3', who: 'c', t: q(25.2), lines: ['Ok, black. How much is', 'delivery to Lekki?'] },
-        { id: 'TY2', who: 'a', k: 'typ', t: q(25.9), end: q(26.4) },
-        { id: 'A3', who: 'a', t: q(26.4), lines: ['Delivery to Lekki is ₦2,500.'] },
-        { id: 'C4', who: 'c', t: q(28.4), lines: ['35k is too much o.', 'Do 30 for me abeg 🙏🏾'] },
-        { id: 'TY3', who: 'a', k: 'typ', t: q(29.1), end: q(29.8) },
-        { id: 'A4', who: 'a', t: q(29.8), lines: ["I can't do 30, but I can do", "₦32,000 for you. That's my", 'best price 🤝🏾'] },
-        { id: 'C5', who: 'c', t: q(33.2), lines: ['Deal! Can I pay by transfer?'] },
-        { id: 'TY4', who: 'a', k: 'typ', t: q(33.75), end: q(34.2) },
-        { id: 'A5', who: 'a', t: q(34.2), lines: ['Of course! Please send your', 'delivery address 🏠'] },
-        { id: 'C6', who: 'c', t: q(35.4), lines: ['12 Admiralty Way,', 'Lekki Phase 1'] },
-        { id: 'TY5', who: 'a', k: 'typ', t: q(35.9), end: q(36.4) },
-        { id: 'A6', who: 'a', t: q(36.4), lines: ['Thank you, Tobi! Your total is', '₦34,500. Transfer to the', 'account below 👇🏾'] },
-        { id: 'ACC', who: 'a', k: 'acct', t: q(37.0) },
-        { id: 'C7', who: 'c', t: q(39.2), lines: ['Sent! 🙏🏾'] },
+        { id: 'TY0', who: 'a', k: 'typ', t: s('What if'), end: s('She answers') + 0.06 },
+        { id: 'A1', who: 'a', t: s('She answers') + 0.06, lines: ['Hi Tobi! So sorry for the wait 🙏🏾', "Yes, it's still available."] },
+        { id: 'C2', who: 'c', t: s('customer questions,') + 0.3, lines: ['Do you have it in brown?', 'And how much to Lekki?'] },
+        { id: 'TY1', who: 'a', k: 'typ', t: s('customer questions,') + 0.75, end: s('checks') },
+        { id: 'A2', who: 'a', t: s('checks'), lines: ['Brown just sold out, but black', 'and tan are in stock 👌🏾'] },
+        { id: 'TY2', who: 'a', k: 'typ', t: s('checks') + 0.85, end: s('calculates') },
+        { id: 'A3', who: 'a', t: s('calculates'), lines: ['Delivery to Lekki is ₦2,500.'] },
+        { id: 'C3', who: 'c', t: s('calculates') + 0.95, lines: ['Black. But 35k is too much o', 'Do 30 for me abeg 🙏🏾'] },
+        { id: 'TY3', who: 'a', k: 'typ', t: s('handles') - 0.45, end: s('handles') + 0.05 },
+        { id: 'A4', who: 'a', t: s('handles') + 0.05, lines: ["I can't do 30, but I can do", "₦32,000. That's my best price 🤝🏾"] },
+        { id: 'C4', who: 'c', t: s('within your limits,') + 0.45, lines: ['Deal! 🙌🏾'] },
+        { id: 'TY4', who: 'a', k: 'typ', t: s('within your limits,') + 0.8, end: s('and helps') },
+        { id: 'A5', who: 'a', t: s('and helps'), lines: ["Here's your payment link 👇🏾"] },
+        { id: 'PAY', who: 'a', k: 'pay', t: s('customers complete') - 0.1 },
       ],
-      labels: [
-        { t0: 18.4, t1: 22.3, text: 'Steps in for you.', chips: [{ t: 'Replies as you, in your name' }] },
-        { t0: 22.5, t1: 26.1, text: 'Knows your stock.', chips: [{ t: 'Black · 6' }, { t: 'Tan · 3' }, { t: 'Brown · sold out', muted: 1 }] },
-        { t0: 26.3, t1: 29.5, text: 'Quotes delivery.', chips: [{ t: 'Lagos · Lekki · ₦2,500' }] },
-        { t0: 29.7, t1: 36.1, text: 'Negotiates for you.', chips: [{ t: 'Your limit · 10% off' }, { t: 'Offer · ₦32,000', lime: 1, at: q(29.8) + 0.5 }] },
-        { t0: 36.3, t1: 40.2, text: 'Closes the sale.', chips: [{ t: 'Your account · in your name', lime: 1 }] },
-      ],
-      end: 40.42,
+      // the seller's limit: list ₦35,000, at most 10% off (floor ₦31,500). ₦30,000 is refused, ₦32,000 offered.
+      price: { list: 35000, floor: 31500, ask: 30000, offer: 32000, delivery: 2500 },
+      limit: [s('within your limits,') - 0.05, s('within your limits,') + 1.0],
+      payTap: s('their orders.') - 0.05,
+      end: 33.9,
     },
 
-    // ---- S7 / S8
-    s7: { whip: [40.14, q(40.42)], alert: q(40.7), capIn: 40.72, capOut: 42.7 },
-    s8: { morph: [q(42.84), q(42.84) + 0.55], capIn: 43.1, capOut: 44.45 },
+    // ---- S7 / S8: the seller hears about it; then the order opens into the system
+    s7: { whip: [s('their orders.') + 0.2, s('their orders.') + 0.62], alert: e('their orders.') + 0.05 },
+    s8: { morph: [s("Selmo doesn't") - 0.05, s("Selmo doesn't") + 0.55] },
 
-    // ---- S9: one order travels through the system, a stop every two beats
+    // ---- S9: one order travels through the system; each part lights as it is named
     s9: {
-      railIn: 44.62, capIn: 44.75, capOut: 50.7,
-      stops: [b(58), b(60), b(62), b(64), b(66)],
-      collapse: [b(68.5), b(71)],
+      railIn: s('stop there.') - 0.1,
+      stops: [s('online store,'), s('inventory,'), s('orders, payments'), s('payments'), s('delivery, all')],
+      together: [s('all working'), s('in one system.')],
+      collapse: [s('in one system.'), s('system.') + 0.35],
     },
 
-    // ---- S10: lockup, then CTA with Amaka
+    // ---- S10: more time. The day the busywork used to fill
     s10: {
-      logo: b(71), tagIn: b(72), move: [b(75), b(75) + 0.7],
-      amaka: [b(75) + 0.28, b(75) + 0.95], cta: b(76), end: 57.0,
+      dayIn: [e('system.') + 0.05, s('spend less') + 0.1],
+      fold: [s('less time'), s('managing the busywork,'), s('busywork,') + 0.25],
+      grow: [s('more time') - 0.1, s('growing') + 0.25],
+      items: [s('growing') + 0.15, s('your business.', 1) - 0.05, s('your business.', 1) + 0.25],
+      out: [b(48) - 0.5, b(48)],
     },
+
+    // ---- S11: lockup
+    s11: { logo: b(48), tagA: s('Sell better.') - 0.05, tagB: s('Full business') - 0.05, hl: s('automation.') + 0.1, url: e('automation.') + 0.35, end: 53.0 },
   };
 
-  // Sound cues (names map to audio/sfx.py voices). Built here so picture edits move the sound with them.
+  // ---------------- subtitles: the approved script, exactly, in short cards; each word appears as it is spoken.
+  // Lines are written out here only to choose where cards and lines break: every word is checked against the
+  // narration, in order, so a card can never say something the voice does not. *...* marks the brand emphasis.
+  const CARDS = [
+    ['Your next customer could be', 'one message away from buying.'],
+    ['But what happens when', 'that message comes in…'],
+    ["and you're too busy to reply?"],
+    ["You're managing orders."],
+    ['Checking stock.'],
+    ['Arranging deliveries.'],
+    ['Running an entire business.'],
+    ['And somewhere in all that,', 'a potential sale gets lost.'],
+    ['What if your business could', "respond, even when you can't?"],
+    { big: 1, ink: 1, lines: ['Meet Amaka.', 'Your *AI sales agent.*'] },
+    ['She answers', 'customer questions,'],
+    ['checks product', 'availability,'],
+    ['calculates', 'delivery fees,'],
+    ['handles negotiations', 'within your limits,'],
+    ['and helps customers', 'complete their orders.'],
+    ['But Selmo', "doesn't stop there."],
+    ['Your online store,', 'inventory, orders,'],
+    ['payments and delivery,'],
+    ['all working together', 'in *one system.*'],
+    ['So you can spend less time', 'managing the busywork,'],
+    ['and more time', 'growing your business.'],
+    { lockup: 1, lines: ['Selmo.'] },                                     // the logo says it
+    { lockup: 1, lines: ['Sell better.', 'Full business *automation.*'] }, // the tagline says it
+  ];
+  {
+    let i = 0; const W = VO.words, out = [];
+    for (const c0 of CARDS) {
+      const c = Array.isArray(c0) ? { lines: c0 } : c0;
+      let hl = false;
+      const lines = c.lines.map(ln => ln.split(' ').map(tok => {
+        const w = tok.replace(/\*/g, '');
+        if (tok.startsWith('*')) hl = true; const h = hl; if (tok.endsWith('*')) hl = false;
+        const v = W[i++];
+        if (!v || v.w !== w) throw new Error(`subtitle "${w}" does not match narration "${v && v.w}"`);
+        return { w, s: v.s, e: v.e, hl: h };
+      }));
+      const f = lines[0][0], l = lines[lines.length - 1].slice(-1)[0];
+      out.push({ lines, t0: f.s - 0.12, t1: l.e + 0.3, big: !!c.big, ink: c.ink, lockup: !!c.lockup });
+    }
+    if (i !== W.length) throw new Error('subtitles cover ' + i + ' of ' + W.length + ' words');
+    out.forEach((c, k) => { const n = out[k + 1]; if (n && c.t1 > n.t0 - 0.2) c.t1 = n.t0 - 0.2; });     // gone before the next card's first word
+    TL.subs = out;
+  }
+
+  // Sound cues (names map to audio/build.py voices). Built here so picture edits move the sound with them.
   const S = [];
   const add = (t, name, o = {}) => S.push(Object.assign({ t: +t.toFixed(4), name }, o));
+  add(TL.s1.tapTile, 'tap', { v: 0.6 });
+  add(TL.s1.open[0], 'swish_soft', { v: 0.6 });
   add(TL.s1.tap, 'tap');
   add(TL.s1.flyA + 0.1, 'swish_soft');
   add(TL.s2.m1, 'udu_low');                       // Tobi's voice: low udu on F
@@ -124,28 +187,37 @@
   TL.s3.totes.forEach((t, i) => add(t, 'thud', { v: 0.7 - i * 0.1 }));
   add(TL.s3.label, 'slap');
   TL.s3.badge.forEach(([t]) => add(t, 'tick'));
+  add(TL.s3.pull[0], 'air_out');
+  add(TL.s3.push[0], 'air_in');
+  add(TL.s3.hello, 'udu_low', { v: 0.55 });
   add(TL.s4.whipBack[0], 'talk_glide_down');
-  add(TL.s4.m2, 'udu_low');
   add(TL.s4.typeA, 'typing', { dur: TL.s4.typeB - TL.s4.typeA });
   add(TL.s4.dots, 'dots');
   add(TL.s4.backA, 'backspace', { dur: TL.s4.backB - TL.s4.backA });
+  add(TL.s5.push[0], 'air_in');
   TL.s5.pings.forEach((t, i) => add(t, 'ping_off', { i }));
   add(TL.s5.disc, 'drop');
-  add(TL.s5.words[1][0], 'motif_amaka');
+  add(e('Amaka.') + 0.03, 'motif_amaka');           // answers her name, in the pause before "Your AI sales agent"
   add(TL.s5.shrink[0], 'swish_soft');
   TL.s6.msgs.forEach(m => {
     if (m.k === 'typ') return;
-    add(m.t, m.who === 'a' ? 'udu_high' : 'udu_low');
+    if (m.k === 'pay') return add(m.t, 'chip');
+    add(m.t, m.who === 'a' ? 'udu_high' : 'udu_low', { v: 0.75 });
   });
-  TL.s6.labels.forEach(l => add(l.t0, 'chip'));
+  add(TL.s6.limit[0] + 0.2, 'tick', { v: 0.5 });
+  add(TL.s6.payTap, 'tap');
   add(TL.s7.whip[0], 'talk_glide_up');
   add(TL.s7.alert, 'alert');
   add(TL.s8.morph[0], 'swish_soft');
   TL.s9.stops.forEach((t, i) => add(t, 'stop', { i }));
+  add(TL.s9.together[0], 'shimmer');
   add(TL.s9.collapse[0], 'gather');
-  add(TL.s10.logo, 'motif_selmo');
-  add(TL.s10.move[0], 'swish_soft');
-  add(TL.s10.cta, 'tap');
+  add(TL.s10.dayIn[0], 'swish_soft', { v: 0.7 });
+  TL.s10.fold.forEach((t, i) => add(t, 'fold', { i }));
+  add(TL.s10.grow[0], 'bloom');
+  TL.s10.items.forEach(t => add(t, 'tick', { v: 0.6 }));
+  add(TL.s10.out[0], 'gather_short');
+  add(b(55), 'motif_selmo');                      // the sign-off, after the last word
   TL.sfx = S.sort((a, b2) => a.t - b2.t);
 
   if (typeof module !== 'undefined' && module.exports) module.exports = TL; else root.TL = TL;
