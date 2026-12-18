@@ -1,0 +1,98 @@
+{
+ "night_room": {
+  "start": 0.0,
+  "take": "night_room_2",
+  "generation_id": "IbavWW5obOAjFBrEX8yQ",
+  "prompt": "Quiet bedroom at night, soft room tone, distant crickets outside the window, very faint far-off traffic",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "steady room tone with faint crickets"
+ },
+ "night_city": {
+  "start": 3.0,
+  "take": "night_city_4",
+  "generation_id": "jP9i5ir9cCt2zfBAzxxq",
+  "prompt": "City at night heard from a rooftop, distant traffic hum, faint far-away car horns, light wind, crickets",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "even traffic bed; a distant horn lands as the city reaches the window"
+ },
+ "phone_buzz": {
+  "onset": 0.24,
+  "take": "phone_buzz_1",
+  "generation_id": "THel5jvzVC9kfSPsUC7W",
+  "prompt": "Smartphone vibrating twice on a wooden bedside table, close-mic",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "first buzz only, to match the 0.9 s on screen"
+ },
+ "thumb_typing": {
+  "start": 0.3,
+  "take": "thumb_typing_4",
+  "generation_id": "a8iFHZ9vbjw8hvBU933N",
+  "prompt": "Thumb typing quickly on a smartphone glass screen, soft fingertip taps, close-mic",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "densest take, closest to on-screen typing speed"
+ },
+ "glass_tap": {
+  "onset": 0.0,
+  "take": "glass_tap_1",
+  "generation_id": "1z9sMipja8pSFps655TU",
+  "prompt": "Single fingertip tap on a smartphone glass screen, soft, close-mic",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "clean single tap (take 3 was silent)"
+ },
+ "shop_day": {
+  "start": 1.0,
+  "take": "shop_day_4",
+  "generation_id": "rPOAQU8P3EM8Nwk6GECV",
+  "prompt": "Small busy fashion boutique during the day, soft indistinct chatter, paper bags rustling, street noise outside",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "busiest, most even boutique bed"
+ },
+ "tote_down": {
+  "onset": 0.32,
+  "take": "tote_down_1",
+  "generation_id": "3RdXkoHr5BjbEIgdhcgJ",
+  "prompt": "Leather tote bag set down on a wooden table, soft thud with a leather creak",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "one clean thud"
+ },
+ "tape": {
+  "onset": 0.62,
+  "take": "tape_2",
+  "generation_id": "pdGKq36B7FQ6xAFAHiub",
+  "prompt": "Packing tape pulled off a roll and pressed onto a cardboard box, close-mic",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "pull starts cleanly, about 1 s long"
+ },
+ "label_slap": {
+  "onset": 0.64,
+  "take": "label_slap_3",
+  "generation_id": "kU5lkMXTG4RGASz9MtyY",
+  "prompt": "Shipping label sticker slapped onto a cardboard box, crisp",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "crisp slap, short tail"
+ },
+ "morning": {
+  "start": 0.5,
+  "take": "morning_1",
+  "generation_id": "3sSowL2CI5CTk600Czp0",
+  "prompt": "Early morning outside a bedroom window, birds chirping, soft distant city waking up",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "clearest bird calls"
+ },
+ "moto_away": {
+  "onset": 0.14,
+  "take": "moto_away_2",
+  "generation_id": "jFncyk0AQFuSgUucT64D",
+  "prompt": "Small delivery motorbike pulling away and riding off down a street, fading into the distance",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "pulls away at once, then fades"
+ },
+ "keys": {
+  "start": 0.08,
+  "take": "keys_2",
+  "generation_id": "NcJCBZEYs4vRoyuTAMd3",
+  "prompt": "Fast typing on a quiet laptop keyboard, short burst, close-mic",
+  "model": "eleven_text_to_sound_v3 (ElevenLabs Sound Effects)",
+  "why": "even, dense typing"
+ }
+}

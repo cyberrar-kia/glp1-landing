@@ -277,7 +277,8 @@
   add(s9.pay.method, 'glass_tap', { v: 0.5 });
   add(s9.pay.alert, 'payment_success');
   add(s9.ship.tap, 'glass_tap', { v: 0.6 });
-  add(s9.ship.booked, 'moto_away');
+  add(s9.ship.booked, 'confirm');
+  add(s9.ship.local - 0.25, 'moto_away');            // the rider leaves the studio on the route map
   TL.s10.stops.forEach((t, i) => add(t, 'stop', { i }));
   add(TL.s10.collapse[0], 'gather');
   add(TL.s11.grow[0], 'bloom');

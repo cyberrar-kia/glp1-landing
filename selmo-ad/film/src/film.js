@@ -459,7 +459,7 @@ const FILM = (() => {
   }
   function drawChat(ctx, t) {
     const s6 = T.s6, s7 = T.s7; if (t < s6.cardIn || t > s7.out[1]) return;
-    const a = ep(t, T.s5b.into[1] - .25, T.s5b.into[1] + .15, E.out3), out = ep(t, s7.out[0], s7.out[1], E.in3);
+    const a = ep(t, T.s5b.into[1] - .3, T.s5b.into[1] + .05, E.out3), out = ep(t, s7.out[0], s7.out[1], E.in3);
     const s = lerp(.94, 1, a) * (1 + .02 * ep(t, s6.cardIn + .6, s7.out[0], E.sine));
     ctx.save(); ctx.globalAlpha = a * (1 - out);
     ctx.translate(0, 420 * out); ctx.translate(540, 870); ctx.scale(s, s); ctx.translate(-540, -870);
@@ -532,13 +532,13 @@ const FILM = (() => {
   // the carousel: the five parts of Selmo on one turning ring, all facing us (the reveal, and S10)
   const C5 = [['store', 'storeBuildPanel'], ['inv', 'inventoryPanel'], ['order', 'orderPanel'], ['checkout', 'checkoutPanel'], ['route', 'routePanel']];
   const C5S = { store: { live: 1, build: 1 }, inv: { rows: 1, sale: 1, restock: 1 }, order: { tap: 9, partner: 1 }, checkout: { method: 1, methodTap: 9 }, route: { local: 1, globe: 1, intl: 1 } };
-  const RV = { c: [0, -.12, 5.4], R: 1.05 }, RS = { c: [5.4, -.12, 4.6], R: 1.05 };
-  const carCam = (o, k = 0) => ({ pos: [o.c[0], o.c[1] + .62, o.c[2] + o.R + 4.7 + k], look: [o.c[0], o.c[1] + .02, o.c[2] + o.R * .3] });
+  const RV = { c: [0, -.12, 5.4], R: 1.12 }, RS = { c: [5.4, -.12, 4.6], R: 1.12 };
+  const carCam = (o, k = 0) => ({ pos: [o.c[0], o.c[1] + 1.05, o.c[2] + o.R + 4.15 + k], look: [o.c[0], o.c[1] + .1, o.c[2] + o.R * .15] });
   function carousel(P, o, th, a, sp = {}) {
     C5.forEach(([key, fn], i) => {
       const b = PNL[key], cv = UI.variant('c_', () => UI[fn](C5S[key])), ang = (i * 72 + th) * Math.PI / 180;
-      const fit = Math.min(.74 / (b.w / 1000), .86 / (b.h / 1000)), front = (Math.cos(ang) + 1) / 2;
-      const x = o.c[0] + Math.sin(ang) * o.R * 1.08, z = o.c[2] + Math.cos(ang) * o.R, y = o.c[1] + (1 - front) * .05;
+      const fit = Math.min(.8 / (b.w / 1000), .92 / (b.h / 1000)), front = (Math.cos(ang) + 1) / 2;
+      const x = o.c[0] + Math.sin(ang) * o.R * 1.05, z = o.c[2] + Math.cos(ang) * o.R, y = o.c[1] + (1 - front) * .12;
       const q = sp[key] || {};
       P.push({ key: 'c_' + key, canvas: cv, w: b.w, h: b.h, pos: q.pos || [x, y, z], rot: [0, 0, 0], scale: fit * (q.scale || 1), alpha: a * lerp(.5, 1, front) * (q.alpha === undefined ? 1 : q.alpha), shadow: .8, order: 0 });
       if (q.glow > 0) P.push({ key: 'cg_' + key, canvas: glowC, w: b.w * 1.5, h: b.h * 1.5, pos: [(q.pos || [x])[0], (q.pos || [0, y])[1], (q.pos || [0, 0, z])[2] - .03], rot: [0, 0, 0], scale: fit * (q.scale || 1), alpha: q.glow * a, shadow: 0, order: 0 });
@@ -572,7 +572,7 @@ const FILM = (() => {
     const add = (key, canvas, o = {}) => { const b = PNL[key]; P.push(Object.assign({ key, canvas, w: b.w, h: b.h, pos: b.pos, rot: b.rot || [0, 0, 0], scale: b.scale || 1, alpha: 1 }, o)); };
     // the reveal: the carousel turns until the store faces us, then we go through it
     if (t < sv.store.fly[1] + .1) {
-      const th = -150 * (1 - E.out3(prog(t, T.s8.through[1] - .1, R0))), a = 1 - ep(t, R0 + .05, R0 + .38, E.in2);
+      const th = -150 * (1 - E.out3(prog(t, T.s8.through[1] - .1, R0))), a = 1 - ep(t, R0 - .02, R0 + .2, E.in2);
       carousel(P, RV, th, a);
     }
     const tour = t < s10.pull[0] ? ep(t, R0 + .1, R0 + .45) : 1 - ep(t, s10.pull[0] + .1, s10.pull[0] + .55);
@@ -611,10 +611,10 @@ const FILM = (() => {
       const st = s10.stops; let th = 0;
       for (let i = 1; i < 5; i++) th -= 72 * E.io4(prog(t, st[i] - .32, st[i] + .08));
       th -= 360 * E.io3(prog(t, s10.together[0] - .1, s10.collapse[0] + .35)) * .2;
-      const a = ep(t, s10.pull[0] + .15, s10.pull[0] + .6), cu = ep(t, s10.collapse[0], s10.collapse[1] - .2, E.in3), sp = {};
+      const a = ep(t, s10.pull[0] + .42, s10.pull[1] + .2), cu = ep(t, s10.collapse[0], s10.collapse[1] - .2, E.in3), sp = {};
       C5.forEach(([key], i) => {
         const lit = t >= st[i] - .05 ? pop(t, st[i] - .05, 16, .5) : 0, all = bump(t - s10.together[0] - i * .07, 10, .2, 3), keep = t >= s10.together[0] ? ep(t, s10.together[0], s10.together[0] + .3) : 0;
-        const ang = (i * 72 + th) * Math.PI / 180, pos = [RS.c[0] + Math.sin(ang) * RS.R * 1.08, RS.c[1] + (1 - (Math.cos(ang) + 1) / 2) * .05, RS.c[2] + Math.cos(ang) * RS.R];
+        const ang = (i * 72 + th) * Math.PI / 180, pos = [RS.c[0] + Math.sin(ang) * RS.R * 1.05, RS.c[1] + (1 - (Math.cos(ang) + 1) / 2) * .12, RS.c[2] + Math.cos(ang) * RS.R];
         sp[key] = { pos: lr(pos, [RS.c[0], RS.c[1] + .03, RS.c[2] + RS.R * .4], E.in2(cu)), scale: (1 + .07 * Math.max(0, 1 - Math.abs(lit - 1) * 3) + .05 * all) * Math.max(.001, 1 - cu * .92),
           alpha: 1 - clamp((cu - .75) / .25), glow: Math.max(t < st[i] + .9 ? clamp(lit) * (1 - prog(t, st[i] + .5, st[i] + .9)) : 0, keep) * .85 * (1 - cu) };
       });
@@ -813,7 +813,7 @@ const FILM = (() => {
     }
     if (t >= s3.whipIn[0] && t < s4.whipBack[1]) { ctx.save(); ctx.beginPath(); const x0 = t < s3.whipIn[1] ? 1080 * (1 - wh(t, s3.whipIn)) : 0, x1 = t >= s4.whipBack[0] ? -1080 * wh(t, s4.whipBack) : 0; ctx.rect(x0 + x1, 0, W, H); ctx.clip(); drawSeller(ctx, t); ctx.restore(); }
     if (t >= s4.whipBack[0] && t < s5.push[1] + .1) drawS4(ctx, t, t < s4.whipBack[1] ? 1080 * (1 - wh(t, s4.whipBack)) : 0);
-    if (t >= s5.push[1] - .25 && t < sb.into[1] + .1) { ctx.save(); ctx.globalAlpha = (t < s5.push[1] + .1 ? ep(t, s5.push[1] - .25, s5.push[1] + .1) : 1) * (1 - ep(t, sb.into[1] - .22, sb.into[1] + .1, E.in2)); drawReveal(ctx, t); drawWhere(ctx, t); ctx.restore(); }
+    if (t >= s5.push[1] - .25 && t < sb.into[1] + .1) { ctx.save(); ctx.globalAlpha = (t < s5.push[1] + .1 ? ep(t, s5.push[1] - .25, s5.push[1] + .1) : 1) * (1 - ep(t, sb.into[1] - .34, sb.into[1] - .1, E.in2)); drawReveal(ctx, t); drawWhere(ctx, t); ctx.restore(); }
     if (t >= s6.cardIn - .1 && t < s7.out[1]) {
       const bg = t < sb.into[1] + .3 ? ep(t, s6.cardIn - .1, sb.into[1] + .3) : 1;
       if (t >= sb.into[1] + .3) { ctx.fillStyle = C.m; ctx.fillRect(0, 0, W, H); }
@@ -833,7 +833,7 @@ const FILM = (() => {
   const BL = [
     [[0, .3], 8], [[s1Fly()[0], s1Fly()[1]], 8], [T.s3.whipIn, 24], [T.s3.whips[0], 24], [T.s3.whips[1], 24], [T.s4.whipBack, 8], [[T.s5.push[0] + .15, T.s5.push[1]], 8],
     [[T.s3.pull[0], T.s3.pull[0] + .7], 16], [T.s5b.into, 6], [T.s8.through, 6],
-    ...['store', 'inv', 'invoice', 'pay', 'ship'].map(k => [T.s9[k].fly, 8]), [[T.s10.pull[0], T.s10.pull[1] + .2], 8], [T.s10.collapse, 6],
+    [T.s9.store.fly, 16], ...['inv', 'invoice', 'pay', 'ship'].map(k => [T.s9[k].fly, 8]), [[T.s10.pull[0], T.s10.pull[1] + .2], 16], [T.s10.collapse, 6],
   ].map(([w, n]) => [w[0] - .01, w[1] + .02, n]);
   function s1Fly() { return [T.s1.send + .2, T.s1.flyA + .2]; }
   const needsBlur = t => { for (const [a, b, n] of BL) if (t >= a && t <= b) return n; return 0; };
