@@ -79,7 +79,8 @@ const FILM = (() => {
       { id: 'm2', who: 'c', t: T.s4.m2, th: T.s4.whipBack[1], anim: 'none', tm: '2:20 PM', lines: ['Hello??'] },
     ];
     T.s6.msgs.forEach(m => L.push(Object.assign({}, m)));
-    L.forEach(m => { if (m.th === undefined) m.th = m.t; });
+    // a message that does not replace a typing bubble opens its space first, then lands in it
+    L.forEach(m => { if (m.th === undefined) m.th = (m.who === 'c' || m.k === 'pay') && m.anim === undefined ? m.t - .22 : m.t; });
     return L;
   })();
   const AREPLY = MSGS.filter(m => m.who === 'a' && m.k !== 'typ').map(m => m.t);
@@ -525,7 +526,7 @@ const FILM = (() => {
       const fc = [lerp(fc0[0], AV.x, sh), lerp(fc0[1] + 620 * (1 - r), AY, sh)];
       const cl = sh > 0 ? [dc[0], dc[1], Math.min(R, dr * lerp(5, 1, E.io3(prog(t, s5.shrink[0], s5.shrink[0] + .62))))] : null;
       const y0 = fc[1] - 250 * size / 1024, bot = y0 + size, fk = clamp(sh / .12);
-      AM.draw({ x0: fc[0] - 650 * size / 1024, y0, size, th: id.th + settle, ta: 4 * g, sw: id.sw + settle * 2, br: id.br, alpha: clamp((t - s5.rise[0]) / .2), clip: cl,
+      AM.draw({ x0: fc[0] - 650 * size / 1024, y0, size, th: id.th + settle, ta: 4 * g, sw: id.sw + settle * 2, br: id.br, alpha: clamp((t - s5.rise[0]) / .07), clip: cl,
         fade: fk > 0 ? [bot - size * .26 * fk, bot - size * .01] : null });
       ctx.drawImage(AM.canvas, 0, 0);
     }
