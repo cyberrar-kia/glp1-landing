@@ -1,0 +1,8 @@
+# Repo is public: keep personal and third-party material local.
+# The original dashboard screenshot shows the owner's name, store and merchant ID;
+# a blurred copy (selmo-dashboard-overview_redacted.png) is committed instead.
+assets/supplied/selmo-dashboard-overview.png
+# Screen recording of a real merchant's store (luxelayers.com.ng): reference only.
+assets/supplied/*.mp4
+storyboard/store_ref.jpg
+vo/tests/*.wav

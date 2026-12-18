@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<!--
+  Selmo dashboard Overview, rebuilt from the supplied screenshot
+  (assets/supplied/selmo-dashboard-overview.png, 1918x945 CSS px) so it can be
+  rendered sharp at 2x-4x for push-ins. Layout, labels, sidebar and colours are
+  the real ones. Only the figures and the demo store (Nkem Studio) are added,
+  as asked. ?state=empty shows the screenshot's empty state for comparison.
+  Icons: lucide-static (ISC). Font: Plus Jakarta Sans (OFL).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Selmo dashboard replica</title>
+<style>
+@font-face{font-family:PJS;font-weight:400;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2)}
+@font-face{font-family:PJS;font-weight:500;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2)}
+@font-face{font-family:PJS;font-weight:600;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:PJS;font-weight:700;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:PJS;font-weight:800;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:PJSX;font-weight:400;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2)}
+@font-face{font-family:PJSX;font-weight:500;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2)}
+@font-face{font-family:PJSX;font-weight:600;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2)}
+@font-face{font-family:PJSX;font-weight:700;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2)}
+@font-face{font-family:PJSX;font-weight:800;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2)}
+:root{--navy:#0b1437;--bg:#f6f7fb;--line:#e1e5ef;--soft:#eef0f6;--muted:#9aa3b8;--text2:#6b7590;--nav:#4d5670;--blue:#4f6bff;--lime:#c6f432}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1918px;background:var(--bg);font-family:PJS,PJSX,'Noto Color Emoji',sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+body{min-height:945px;position:relative}
+.ico{width:18px;height:18px;display:inline-block;flex:none}
+.ico svg{width:100%;height:100%;display:block;stroke-width:1.75}
+/* sidebar */
+aside{position:absolute;left:0;top:0;bottom:0;width:256px;background:#fff;border-right:1px solid var(--line)}
+.brand{position:absolute;left:16px;top:22px;display:flex;align-items:center;gap:9px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand b{font-weight:800;font-size:21px;letter-spacing:-.4px;color:var(--navy)}
+.store{position:absolute;left:16px;top:78px}
+.store .n{font-size:14px;font-weight:500;color:var(--text2);line-height:18px}
+.store .m{font-size:12.4px;color:var(--muted);line-height:16px}
+nav{position:absolute;left:12px;top:136px;width:216px}
+nav a{display:flex;align-items:center;height:40px;margin-bottom:4px;padding:0 12px;gap:14px;border-radius:12px;font-size:14.4px;font-weight:500;color:var(--nav);text-decoration:none;position:relative}
+nav a .ico{width:19px;height:19px;color:#5a6378}
+nav a.on{background:var(--navy);color:#fff;font-weight:600}
+nav a.on .ico{color:#fff}
+nav a .chev{position:absolute;right:12px;width:16px;height:16px;color:#5a6378}
+nav .sep{height:1px;background:var(--soft);margin:12px 0 0;width:216px}
+nav .sec{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.35px;padding:17px 12px 9px}
+nav a.two{height:52px;line-height:20px}
+.foot{position:absolute;left:0;width:255px;top:778px;border-top:1px solid var(--soft)}
+.foot nav{position:static;padding:15px 12px 0;width:auto}
+/* main */
+main{position:absolute;left:512px;top:0;width:1151px}
+.hello{position:absolute;top:36px;left:0}
+.hello .w{font-size:14.3px;font-weight:500;color:var(--text2)}
+.hello h1{font-size:30.5px;font-weight:700;letter-spacing:-.6px;margin-top:3px;line-height:38px}
+.hello h1 span{font-size:27px;margin-left:4px;vertical-align:-1px}
+.acts{position:absolute;right:0;top:56px;display:flex;gap:10px}
+.btn{height:38px;padding:0 14px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(11,20,55,.06);font-size:14px;font-weight:500;color:#363e56}
+.btn .ico{width:15px;height:15px;color:#363e56}
+.stats{position:absolute;top:118px;left:0;width:1151px;display:grid;grid-template-columns:276px 274px 274px 274px;column-gap:17.66px}
+.card{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #edeff5,0 2px 6px rgba(11,20,55,.045)}
+.stat{height:132px;padding:24px 24px 0}
+.stat .l{font-size:12.3px;font-weight:600;color:var(--muted);letter-spacing:.25px;text-transform:uppercase;height:16px;margin-top:2px}
+.stat .v{font-size:28.5px;font-weight:800;letter-spacing:-.5px;margin-top:12px;line-height:34px;font-feature-settings:'tnum'}
+.stat .s{font-size:12.4px;color:#747c93;margin-top:4px}
+.stat.dark{background:linear-gradient(100deg,#0b1437 0%,#0d1739 60%,#111b38 100%);box-shadow:none;color:#fff}
+.stat.dark .l{color:rgba(255,255,255,.72)}
+.stat.dark .s{color:rgba(255,255,255,.72)}
+.stat.dark .l{margin-top:1px}
+.row2{position:absolute;top:275px;left:0;width:1151px;display:flex;gap:18px}
+.rev{width:681px;height:343px;padding:24px 24px 0;position:relative}
+.ct{font-size:16.4px;font-weight:600;letter-spacing:-.15px}
+.rev .last{position:absolute;right:24px;top:29px;font-size:12.3px;color:var(--muted)}
+.rev .big{margin-top:15px;font-size:29px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:baseline;gap:10px}
+.rev .big small{font-size:12.3px;font-weight:500;color:var(--muted);letter-spacing:0}
+.rev svg.chart{position:absolute;left:24px;top:126px;width:640px;height:200px;overflow:visible}
+.todo{width:452px;height:343px;padding:24px}
+.todo p{margin-top:16px;font-size:14px;color:var(--text2);line-height:20px}
+.todo .item{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:var(--nav)}
+.row3{position:absolute;top:644px;left:0;width:1151px;display:flex;gap:18px;align-items:flex-start}
+.list{width:566.5px;padding:24px 24px 22px;min-height:104px}
+.list .hd{display:flex;justify-content:space-between;align-items:center}
+.list .all{font-size:14.3px;color:var(--text2);display:flex;align-items:center;gap:4px}
+.list .all .ico{width:13px;height:13px}
+.list p{margin-top:16px;font-size:14px;color:var(--text2)}
+.ord{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--soft)}
+.hd + .ord{margin-top:8px;border-top:0}
+.ord .th{width:42px;height:42px;border-radius:11px;flex:none;background-size:cover;background-position:center}
+.ord .nm{font-size:14.3px;font-weight:600;line-height:19px}
+.ord .sb{font-size:12.6px;color:var(--text2);line-height:17px;margin-top:1px}
+.ord .am{margin-left:auto;text-align:right;font-size:14.3px;font-weight:700;font-feature-settings:'tnum'}
+.ord .am .sb{font-weight:400}
+.support{position:absolute;right:22px;top:891px;height:32px;padding:0 14px 0 13px;border-radius:16px;background:var(--navy);color:var(--lime);font-size:13.2px;font-weight:700;display:flex;align-items:center;gap:7px}
+.support .ico{width:13px;height:13px;color:var(--lime)}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="selmo-logo-tile.png" alt=""><b>selmo</b></div>
+  <div class="store"><div class="n" id="storeName"></div><div class="m" id="merchant"></div></div>
+  <nav>
+    <a class="on"><i class="ico" data-i="layout-grid"></i>Overview</a>
+    <a><i class="ico" data-i="chart-no-axes-column-increasing"></i>Store activity</a>
+    <a><i class="ico" data-i="receipt-text"></i>Orders<i class="ico chev" data-i="chevron-down"></i></a>
+    <a><i class="ico" data-i="store"></i>Products</a>
+    <a><i class="ico" data-i="shopping-bag"></i>Inventory</a>
+    <a><i class="ico" data-i="shopping-cart"></i>POS</a>
+    <a><i class="ico" data-i="truck"></i>Delivery<i class="ico chev" data-i="chevron-down"></i></a>
+    <a><i class="ico" data-i="receipt"></i>Invoices</a>
+    <a><i class="ico" data-i="qr-code"></i>QR code</a>
+    <a><i class="ico" data-i="users"></i>Team</a>
+    <div class="sep"></div>
+    <div class="sec">FINANCIAL MANAGEMENT</div>
+    <a><i class="ico" data-i="wallet"></i>Wallet</a>
+    <a><i class="ico" data-i="banknote"></i>Finance</a>
+    <a class="two"><i class="ico" data-i="shield-check"></i><span>Dedicated bank<br>account</span></a>
+  </nav>
+  <div class="foot"><nav>
+    <a><i class="ico" data-i="settings"></i>Settings</a>
+    <a><i class="ico" data-i="arrow-right"></i>View store</a>
+    <a><i class="ico" data-i="log-out"></i>Log out</a>
+  </nav></div>
+</aside>
+<main>
+  <div class="hello"><div class="w">Welcome back</div><h1 id="hi"></h1></div>
+  <div class="acts">
+    <div class="btn"><i class="ico" data-i="store"></i>Add product</div>
+    <div class="btn"><i class="ico" data-i="receipt"></i>New invoice</div>
+    <div class="btn"><i class="ico" data-i="shopping-bag"></i>View orders</div>
+    <div class="btn"><i class="ico" data-i="shield-check"></i>Dedicated bank account</div>
+  </div>
+  <div class="stats">
+    <div class="card stat dark" id="c1"><div class="l">Sales this month</div><div class="v"></div><div class="s"></div></div>
+    <div class="card stat" id="c2"><div class="l">All-time sales</div><div class="v"></div><div class="s"></div></div>
+    <div class="card stat" id="c3"><div class="l">Your earnings</div><div class="v"></div><div class="s">after Selmo’s fees</div></div>
+    <div class="card stat" id="c4"><div class="l">Customers</div><div class="v"></div><div class="s">unique buyers so far</div></div>
+  </div>
+  <div class="row2">
+    <div class="card rev" id="rev"><div class="ct">Revenue trend</div><div class="last">Last 6 months</div>
+      <div class="big"><span id="revBig"></span><small>this month</small></div>
+      <svg class="chart" id="chart" viewBox="0 0 640 200"></svg></div>
+    <div class="card todo" id="todo"><div class="ct">To-do</div><p>You’re all caught up. Nothing needs attention right now.</p></div>
+  </div>
+  <div class="row3">
+    <div class="card list" id="orders"><div class="hd"><div class="ct">Recent orders</div><div class="all">All orders <i class="ico" data-i="arrow-right"></i></div></div></div>
+    <div class="card list" id="best"><div class="hd"><div class="ct">Best sellers</div></div></div>
+  </div>
+</main>
+<div class="support"><i class="ico" data-i="message-square-text"></i>Support</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const EMPTY = Q.get('state') === 'empty';
+// Demo figures for Nkem Studio (illustrative; flagged in the storyboard).
+const D = EMPTY ? {
+  name: 'Nkem', store: 'NKEM STUDIO', merchant: 'Merchant ID: 48213907',
+  month: 0, monthN: 0, all: 0, allN: 0, earn: 0, cust: 0,
+  trend: [0, 0, 0, 0, 0, 0], orders: [], best: []
+} : {
+  name: 'Nkem', store: 'NKEM STUDIO', merchant: 'Merchant ID: 48213907',
+  month: 1295000, monthN: 37, all: 5842500, allN: 168, earn: 5726400, cust: 124,
+  trend: [412000, 586500, 734000, 968000, 1147000, 1295000],
+  orders: [
+    { who: 'Adaeze O.', what: 'Èkó Tote · Tan', amt: 35000, when: '2 min ago', sw: 'tan' },
+    { who: 'Tolu B.', what: 'Èkó Tote · Black', amt: 35000, when: '1 hr ago', sw: 'black' },
+    { who: 'Chiamaka E.', what: 'Silk scarf · Indigo', amt: 12500, when: '3 hrs ago', sw: 'scarf' }
+  ],
+  best: [
+    { who: 'Èkó Tote · Black', what: '41 sold', amt: 1435000, sw: 'black' },
+    { who: 'Èkó Tote · Tan', what: '33 sold', amt: 1155000, sw: 'tan' },
+    { who: 'Èkó Tote · Brown', what: '27 sold', amt: 945000, sw: 'brown' }
+  ]
+};
+const SW = { black: 'linear-gradient(135deg,#2a2b30,#0f1013)', tan: 'linear-gradient(135deg,#d9a86c,#b37a43)',
+  brown: 'linear-gradient(135deg,#8a5634,#5b3420)', scarf: 'linear-gradient(135deg,#3b4f9c,#c94b3c)' };
+const IMG = Q.get('thumbs') ? JSON.parse(Q.get('thumbs')) : {};
+const N = v => '₦' + v.toLocaleString('en-NG');
+const $ = id => document.getElementById(id);
+$('storeName').textContent = D.store; $('merchant').textContent = D.merchant;
+$('hi').innerHTML = 'Hi ' + D.name + ' <span>👋</span>';
+const set = (id, v, s) => { $(id).querySelector('.v').textContent = v; if (s != null) $(id).querySelector('.s').textContent = s; };
+set('c1', N(D.month), D.monthN + ' sales'); set('c2', N(D.all), D.allN + ' sales'); set('c3', N(D.earn)); set('c4', String(D.cust));
+$('revBig').textContent = N(D.month) + '.00';
+// chart: same frame as the screenshot (grid at 1/3 and 2/3, baseline, Jul..Dec labels, dot on current month)
+(() => {
+  const svg = $('chart'), W = 628, top = 12, base = 168, M = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const mx = Math.max(...D.trend, 1) * 1.12, X = i => 3 + i * (W / 5), Y = v => base - (v / mx) * (base - top);
+  let g = '';
+  [top + 4, (top + base) / 2 + 2].forEach(y => g += `<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#eef0f6" stroke-width="1"/>`);
+  g += `<line x1="${W}" x2="${W}" y1="${top}" y2="${base}" stroke="#e6e9f1" stroke-dasharray="2 3"/>`;
+  const pts = D.trend.map((v, i) => [X(i), Y(v)]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], c = (x1 - x0) * .42; d += ` C${x0 + c},${y0} ${x1 - c},${y1} ${x1},${y1}`; }
+  if (!EMPTY) g += `<defs><linearGradient id="fa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6bff" stop-opacity=".16"/><stop offset="1" stop-color="#4f6bff" stop-opacity="0"/></linearGradient></defs><path d="${d} L${pts[5][0]},${base} L${pts[0][0]},${base}Z" fill="url(#fa)"/>`;
+  g += `<path d="${d}" fill="none" stroke="#4f6bff" stroke-width="2.2" stroke-linecap="round"/>`;
+  g += `<circle cx="${pts[5][0]}" cy="${pts[5][1]}" r="${EMPTY ? 2.6 : 4.2}" fill="${EMPTY ? '#0b1437' : '#4f6bff'}" ${EMPTY ? '' : 'stroke="#fff" stroke-width="2"'}/>`;
+  M.forEach((m, i) => g += `<text x="${i ? X(i) - (i === 5 ? 10 : 9) : 0}" y="${base + 18}" font-size="9.5" fill="${i === 5 ? '#0b1437' : '#9da3b8'}" font-weight="${i === 5 ? 700 : 400}" font-family="PJS">${m}</text>`);
+  svg.innerHTML = g;
+})();
+const rows = (id, list, empty, best) => {
+  const el = $(id);
+  if (!list.length) { el.insertAdjacentHTML('beforeend', `<p>${empty}</p>`); return; }
+  list.forEach(o => el.insertAdjacentHTML('beforeend', `<div class="ord"><div class="th" style="background:${IMG[o.sw] ? `url(${IMG[o.sw]})` : SW[o.sw]};background-size:cover;background-position:center"></div><div><div class="nm">${o.who}</div><div class="sb">${o.what}</div></div><div class="am">${N(o.amt)}<div class="sb">${best ? 'revenue' : o.when}</div></div></div>`));
+};
+rows('orders', D.orders, 'No orders yet. Share your store link to get your first sale.');
+rows('best', D.best, 'Your best-selling products will show here.', true);
+// icons
+Promise.all([...document.querySelectorAll('[data-i]')].map(async el => { el.innerHTML = await (await fetch('icons/' + el.dataset.i + '.svg')).text(); }))
+  .then(() => document.fonts.ready).then(() => { document.body.dataset.ready = 1; });
+</script>
+</body>
+</html>

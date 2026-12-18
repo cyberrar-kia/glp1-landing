@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selmo Advert 02 storyboard</title>
+<meta name="claude:search" content="Shot-by-shot storyboard and asset audit for a 9:16 Instagram brand advert asking business owners why they still have no website. Shows two character options, two voice takes to play, a populated dashboard frame, the full narration with estimated timings, every shot's visuals, text and sound, and the decisions needed before production. Navy, lime and white pages like a film production document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1230);--ink:light-dark(#0b1437,#eef1fb);--mut:light-dark(#566079,#a9b2cc);--line:light-dark(#e3e6ef,#23305c);--card:light-dark(#f5f7fb,#111c44);--navy:#0b1437;--lime:#c6f432;--limeink:light-dark(#3d5c00,#c6f432)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:62ch}
+.hero{background:var(--navy);color:#fff}
+.hero .lead{color:#d6dcef}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,40px);align-items:center}
+.pic{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:14px;align-items:end}
+.pic img{width:100%;display:block;border-radius:14px}
+.pic .dash{border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 12px;border-radius:99px;font-size:14px}
+.chips b{color:var(--lime)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px}
+.nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav a{flex:none;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.nav a:hover,.nav a:focus-visible{background:var(--card);outline:2px solid var(--lime)}
+@media(max-width:900px){.nav{position:static}.hero .grid{grid-template-columns:minmax(0,1fr)}}
+section{border-bottom:1px solid var(--line)}
+.dec{counter-reset:d;display:grid;gap:12px;margin-top:18px}
+.dec article{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px;border-radius:14px;background:var(--card)}
+.dec article::before{counter-increment:d;content:counter(d);width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--lime);display:grid;place-items:center;font-weight:800;font-size:18px}
+.rec{color:var(--limeink);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.opt{background:var(--card);border-radius:16px;padding:14px}
+.opt img{width:100%;border-radius:10px;display:block}
+.opt audio{width:100%;margin-top:6px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--lime);color:var(--navy);padding:2px 10px;border-radius:99px;margin-left:6px;vertical-align:2px}
+.sm{font-size:14px;color:var(--mut)}
+.tl{margin-top:18px;display:flex;height:54px;border-radius:12px;overflow:hidden}
+.tl div{display:flex;flex-direction:column;justify-content:center;padding:0 8px;font-size:13px;font-weight:700;color:var(--navy);border-right:2px solid var(--bg);white-space:nowrap;overflow:hidden}
+.tl small{font-weight:500;opacity:.8}
+.script{margin-top:18px;display:grid;gap:10px}
+.script p{margin:0;padding:12px 16px;border-left:4px solid var(--lime);background:var(--card);border-radius:0 12px 12px 0}
+.script b{display:block;font-size:13px;color:var(--mut);font-weight:700}
+.scene{margin-top:34px}
+.scene>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.scene>header h3{font-size:22px;margin:0}
+.shots{display:grid;gap:12px;margin-top:12px}
+.shot{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px;border-radius:14px;background:var(--card)}
+.shot .id{font-weight:800;font-size:22px;line-height:1}
+.shot .id small{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-top:6px;line-height:1.35}
+.vo{font-size:17px;font-weight:600;margin:0 0 10px}
+.vo.none{color:var(--mut);font-weight:500;font-style:italic}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 18px;margin:0}
+dl div{font-size:14.5px}
+dt{font-size:13px;font-weight:700;color:var(--mut)}
+dd{margin:0}
+@media(max-width:600px){.shot{grid-template-columns:minmax(0,1fr)}}
+.wrap{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.st{font-weight:700;white-space:nowrap}
+.ok{color:var(--limeink)}.need{color:#d64545}.make{color:var(--mut)}
+.bars{display:grid;gap:8px;margin-top:16px}
+.bar{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 80px;gap:12px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:16px;border-radius:6px;background:var(--navy)}
+:root[data-theme=dark] .bar i{background:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i{background:var(--lime)}}
+.bar span:last-child{text-align:right;font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:16px}
+.fig img{width:100%;border-radius:12px;display:block;border:1px solid var(--line)}
+.fig p{margin-top:8px}
+ul.tight{margin:8px 0 0;padding-left:20px}ul.tight li{margin-bottom:6px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+  <div class="in grid">
+    <div>
+      <h1>Selmo Advert 02: “Why are you still running your business without a website?”</h1>
+      <p class="lead">One shop owner, Nkem of Nkem Studio, from cluttered DMs to her own store and one Selmo dashboard. About <b id="durHead">90</b> seconds in the same Amy voice, 9:16 at 1080×1920. Nothing below is final until you approve the eight decisions; then I generate the visuals.</p>
+      <ul class="chips"><li><b>8</b> scenes</li><li><b id="shotCount">0</b> shots</li><li><b id="wordCount">0</b> words, your script unchanged</li><li>Spent so far: <b>550</b> credits</li></ul>
+    </div>
+    <div class="pic">
+      <img src="nkem_A.jpg" alt="Nkem, option A, behind her shop counter">
+      <img class="dash" src="dashboard_demo.jpg" alt="The real Selmo dashboard layout rebuilt with Nkem Studio demo figures">
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#decide">Decisions</a><a href="#tests">Face and voice</a><a href="#script">Script and timing</a><a href="#board">Storyboard</a><a href="#assets">Asset audit</a><a href="#plan">Plan and credits</a>
+</div></nav>
+
+<section class="band" id="decide"><div class="in">
+  <h2>Eight decisions before I generate anything else</h2>
+  <p class="lead">My recommendation is in green on each. Reply with the numbers you agree with, and change any you don't.</p>
+  <div class="dec">
+    <article><div><h3>Which face is Nkem?</h3><p>Both are the same described woman in the same kind of shop. A has the tidier, better-organised shop (scarves, jewellery tray, clothing rail). B feels a little more lived-in (worn counter, POS terminal) and added a necklace I didn't ask for.</p><p class="rec">Recommend A. Every later shot is generated from the one you pick, so she stays the same person.</p></div></article>
+    <article><div><h3>Is the hook energy right?</h3><p>Both takes use your Amy voice (eleven_v4). They are louder and pitched about 25% higher than the v4 body, which is the push you asked for. A lands “FREE” a touch harder; B is a hair slower on “in less than five minutes”.</p><p class="rec">Recommend A. Listen to both below. If you want even more punch, say so and I'll redirect before recording the rest.</p></div></article>
+    <article><div><h3>Approve the dashboard figures</h3><p>Your screenshot is rebuilt exactly (layout, labels, sidebar, font, logo). Your name, store and merchant ID are replaced with the demo store. Figures: ₦1,295,000 this month (37 sales), ₦5,842,500 all-time (168 sales), 124 customers, a six-month trend.</p><p>Two things I can't know: <b>Your earnings</b> needs your real fee rule; I put ₦5,726,400 as a placeholder (about 2% below sales). <b>Recent orders and Best sellers</b> have no populated screenshot, so I drew rows in the cards' own style.</p><p class="rec">Recommend: tell me the earnings rule, and send a screenshot of any store with orders if you can. Otherwise I'll use these rows.</p></div></article>
+    <article><div><h3>Whose store do we show?</h3><p>Your recording is luxelayers.com.ng, a real store “Powered by Selmo”. It is the genuine storefront template, so it's what I'll copy. But it's another business's brand and model photos, and the brief wants one consistent shop.</p><p class="rec">Recommend: rebuild the same Selmo template exactly for Nkem Studio, with her own product photos and navy accent (Selmo's design editor lets stores change colours). Use Luxe Layers' footage only if they give written permission.</p><p>Also: for “place orders”, I only have the home page and the Add to cart button. A second recording (tap a product, product page, cart, checkout, stop before paying) lets me show ordering for real. Without it I stop at Add to cart.</p></div></article>
+    <article><div><h3>Length: about <span id="durDec">90</span> s, not 80–85</h3><p>Your script is <span id="wc2">0</span> words. Even delivered energetically it runs about <span id="durDec2">90</span> s with breathing room. The brief says don't rush and extend if needed.</p><p class="rec">Recommend: keep every word and run about 90 s. If you need 85 s or less, approve a trim and I'll propose exact cuts.</p></div></article>
+    <article><div><h3>Music licence</h3><p>For v4 I found ElevenLabs' music terms exclude advertising on the Starter plan, so v4 used my own synthesized score. Your brief wants a premium, cinematic, building track.</p><p class="rec">Recommend: you license one track from a music library whose licence covers paid social ads (for example Artlist or Epidemic Sound) and send it; I cut the edit to it. Alternatives: upgrade ElevenLabs after checking its music terms cover ads, or I compose an original score again.</p></div></article>
+    <article><div><h3>Claims and call to action</h3><ul class="tight"><li><b>FREE:</b> on screen as “Get 2 days of free access when you sign up.” (your site: free for 2 days, then ₦10,000/month; nothing charged automatically).</li><li><b>Five minutes:</b> your site says “in minutes”. Confirm you've timed store creation under five minutes; the claim only covers creating the store.</li><li><b>“Click the sign-up button below this video”:</b> works only as a paid ad with a Sign Up button. Confirm it will run that way on Instagram and X.</li><li><b>Comment WEBSITE:</b> someone must answer those comments, as with AMAKA.</li></ul><p class="rec">Recommend: confirm all four; the supers go in exactly as written above.</p></div></article>
+    <article><div><h3>Credits</h3><p>About <b id="budgetTotal">0</b> of your remaining 33,822 ElevenLabs credits, detailed under Plan and credits. I'll quote the exact price before each video clip.</p><p class="rec">Recommend: approve the budget; I'll stop and ask before going over it.</p></div></article>
+  </div>
+</div></section>
+
+<section class="band" id="tests"><div class="in">
+  <h2>Face and voice tests</h2>
+  <p class="lead">Generated on your ElevenLabs account: two portraits (Nano Banana 2, 203 credits each) and two takes of the opening line (Amy, eleven_v4, 72 credits each).</p>
+  <div class="opts">
+    <div class="opt"><h3>Nkem, option A <span class="tag">recommended</span></h3><img src="nkem_A.jpg" alt="Option A: Nkem in a navy blouse, braids, gold hoops and watch, in a tidy bag shop"></div>
+    <div class="opt"><h3>Nkem, option B</h3><img src="nkem_B.jpg" alt="Option B: the same look, rustic wooden counter, shelves of bags"></div>
+    <div class="opt"><h3>Hook take A <span class="tag">recommended</span></h3><p class="sm">6.3 s · −18.5 LUFS raw · median pitch 276 Hz (v4 body: 222 Hz)</p><audio controls preload="none" src="hook_A.mp3"></audio><h3 style="margin-top:18px">Hook take B</h3><p class="sm">6.4 s · −18.7 LUFS raw · median pitch 273 Hz</p><audio controls preload="none" src="hook_B.mp3"></audio><p class="sm" style="margin-top:12px">Prompt: “[energetic] [confident] Why are you STILL running your business without a WEBSITE — when you can create one for FREE, in less than FIVE minutes?” Capitals and tags only steer delivery; the words are yours.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="script"><div class="in">
+  <h2>Your script, word for word, with estimated timing</h2>
+  <p class="lead">Assembled from your eight scene narrations with no changes. Scene 3 has no narration of its own, so the end of scene 2 plays over it. Timings are estimates at an energetic pace; the edit locks to the real recording.</p>
+  <div class="tl" id="tl"></div>
+  <div class="script" id="scriptList"></div>
+</div></section>
+
+<section class="band" id="board"><div class="in">
+  <h2>Shot by shot</h2>
+  <p class="lead">Every shot lists narration, visual, character, camera, motion graphics, transition, on-screen text, sound and estimated duration. Text stays inside Instagram's safe area (x 72–1008, y 270–1248).</p>
+  <div id="scenes"></div>
+</div></section>
+
+<section class="band" id="assets"><div class="in">
+  <h2>Asset audit</h2>
+  <p class="lead">What's real and ready, what I'll make, and what only you can supply.</p>
+  <div class="two">
+    <div class="fig"><img src="dashboard_demo.jpg" alt="Selmo dashboard rebuilt with demo figures"><p class="sm">Scene 6 frame: your Overview screen rebuilt sharp enough for 4× push-ins. Figures are demo values for Nkem Studio and will be marked as an illustration on screen.</p></div>
+    <div class="fig"><img src="store_ref.jpg" alt="Three frames of the luxelayers.com.ng Selmo storefront"><p class="sm">Your recording, status bar cropped: the real Selmo storefront template (ticker, hero, Top Collection grid, prices, Add to cart, “Powered by Selmo”). It's the exact reference for Nkem Studio's store.</p></div>
+  </div>
+  <div class="wrap"><table class="stack"><thead><tr><th>Asset</th><th>Source</th><th>Status</th><th>Notes</th></tr></thead><tbody id="audit"></tbody></table></div>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+  <h2>Production plan and credits</h2>
+  <div class="two">
+    <div>
+      <h3>After you approve</h3>
+      <ul class="tight">
+        <li><b>Visuals:</b> Nkem's product photos, then shop stills from the chosen face, then 3–4 short motion clips (Kling 2.5 Turbo, image to video), checked frame by frame for hands, faces and text artefacts.</li>
+        <li><b>Interfaces:</b> Nkem Studio storefront rebuilt from the real template; dashboard replica (done); neutral DM, gallery and task-window graphics that don't pretend to be Selmo screens.</li>
+        <li><b>Narration:</b> full script in Amy, section by section so each part gets its own energy; every take transcribed independently and checked word for word against your script.</li>
+        <li><b>Sound:</b> the licensed track you choose, with purposeful effects only (hook impact, DM pings, photo sends, customer leaving, website reveal, scroll and taps, dashboard reveal, logo signature). Voice dominant, −14 LUFS, no clipping.</li>
+        <li><b>Assembly and QC:</b> 1080×1920, 30 fps, H.264 with stereo AAC; subtitles matched word for word; safe areas, logo and claims checked against the checklist.</li>
+        <li><b>Delivery:</b> MP4, narration file, project files, list of generated assets, and a summary of limitations.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Credit budget</h3>
+      <div class="bars" id="bars"></div>
+      <p class="sm" style="margin-top:12px">Estimates from ElevenLabs' own price quotes. Remaining after this budget: about <b id="left">0</b> credits.</p>
+    </div>
+  </div>
+</div></section>
+
+<script>
+{
+const RATE = 3.25, PAUSE = 0.08, GAP = 0.45; // energetic read incl. natural pauses (hook test: 3.65 w/s; v4 body: 2.72 w/s)
+const words = s => s.trim().split(/\s+/).filter(Boolean).length;
+const sentences = s => (s.match(/[.?!:](\s|$)/g) || []).length;
+const est = s => s ? words(s) / RATE + sentences(s) * PAUSE : 0;
+const fmt = t => { const m = Math.floor(t / 60), s = t - m * 60; return m + ':' + s.toFixed(1).padStart(4, '0'); };
+
+const SC = [
+ { n: 1, t: 'Hook', c: '#c6f432', shots: [
+  { vo: 'Why are you still running your business', vis: 'Inside Nkem Studio in daylight. Nkem behind her counter, head down on her phone, shelves of black, tan and brown totes behind her.', ch: 'Nkem (chosen face): navy blouse, braids, gold hoops and watch.', cam: 'Hard cut in; fast push from medium to close on her hands and phone.', mg: 'None, keep it real for the first second.', tr: 'Push continues into the phone screen.', tx: 'WHY ARE YOU STILL…', sfx: 'Hook impact: low hit and snap on frame 1, music starts.' },
+  { vo: 'without a website', vis: 'Phone screen: her social profile (avatar, nine product photos, “DM to order”) on the left; an empty dashed website frame on the right with a blinking cursor.', ch: 'Hands only.', cam: 'Locked on the screen; slight drift.', mg: 'Profile slides in; empty frame draws itself.', tr: 'Cut on the beat.', tx: 'YOUR BUSINESS DESERVES A WEBSITE.', sfx: 'Hollow tick as the empty frame appears.' },
+  { vo: 'when you can create one for FREE in less than five minutes?', vis: 'The empty frame starts filling with her products; a small 5:00 timer appears in the corner.', ch: 'None.', cam: 'Gentle push-in.', mg: 'Timer counts; FREE pops in lime.', tr: 'Whip into a DM notification.', tx: 'FREE · Get 2 days of free access when you sign up. · timer “< 5 MIN”', sfx: 'Clock ticks under “five minutes”, riser into scene 2.' } ] },
+ { n: 2, t: 'The DM problem', c: '#e3e8f6', shots: [
+  { vo: 'Think about the last time a customer wanted to buy from you.', vis: 'Back in the shop. Nkem’s phone buzzes on the counter; she picks it up.', ch: 'Nkem, mid shot, natural expression.', cam: 'Slow push, over-the-shoulder to her screen.', mg: 'None.', tr: 'Match into the phone.', tx: 'None.', sfx: 'DM notification.' },
+  { vo: 'They sent you a DM, asked for pictures, requested prices and wanted to see more options.', vis: 'A realistic DM thread (neutral design, no app logos). Customer messages arrive one per phrase: “Hi, is this bag available?” “Can I see more pictures?” “How much?” “Any other colours?”', ch: 'None.', cam: 'Screen fills frame; slight drift.', mg: 'Bubbles pop in on the words.', tr: 'Scroll continues.', tx: 'The DM text itself.', sfx: 'Four incoming pings, each a step higher.' },
+  { vo: 'You spent time sending everything individually from your gallery.', vis: 'Her gallery grid; photos of the black, tan and brown totes fly one at a time into the chat. The clock in the status bar jumps from 2:14 to 2:41.', ch: 'Her thumb.', cam: 'Locked.', mg: 'Each photo flies from grid to chat with “sending…”.', tr: 'Chat keeps stacking.', tx: 'None.', sfx: 'Short send whoosh for each photo, clock ticks.' } ] },
+ { n: 3, t: 'Clutter, customer leaves', c: '#e3e8f6', shots: [
+  { vo: '', dur: 2.6, vis: 'The thread is a wall of images. The customer types… then “Ok, let me think about it.” The thread goes quiet: Seen.', ch: 'Nkem’s face, half-hopeful, then flat.', cam: 'Quick cut to her face and back.', mg: 'Screen dims; typing dots stop.', tr: 'Hold one beat in silence.', tx: 'None.', sfx: 'Customer leaving: soft descending tone, music drops out.' },
+  { vo: 'But what if that customer could see everything you sell without having to ask you?', vis: 'The scattered chat photos lift out and snap into a clean product grid: Nkem Studio’s storefront assembles.', ch: 'None.', cam: 'Pull back as the grid forms.', mg: 'Photos rearrange into the real Selmo storefront layout.', tr: 'Grid locks into the phone frame.', tx: 'None.', sfx: 'Reverse swell into a clean “website reveal” chime.' } ] },
+ { n: 4, t: 'Your own store', c: '#c6f432', shots: [
+  { vo: 'That’s exactly what having your own website makes possible.', vis: 'Phone showing Nkem Studio’s store (the real Selmo template: ticker, hero with “Shop the collection”, cart icon), held in Nkem’s hand at the counter.', ch: 'Nkem smiling at the screen.', cam: 'Push from hand-held phone to full screen.', mg: 'Hero lands with a soft parallax.', tr: 'Screen takes over.', tx: 'YOUR OWN ONLINE STORE.', sfx: 'Website reveal shimmer.' },
+  { vo: 'Customers can browse your products, view pictures, check prices', vis: 'Smooth scroll through Top Collection: Èkó Tote in Black, Tan and Brown with prices and Add to cart buttons.', ch: 'A customer’s thumb.', cam: 'Screen recording style; gentle zoom on a photo, then a price.', mg: 'Lime ring on the photo, then on the price.', tr: 'Continuous.', tx: 'YOUR PRODUCTS.', sfx: 'Soft scroll ticks, one tap.' },
+  { vo: 'and place orders all in one place.', vis: 'Thumb taps Add to cart. With your second recording: product page, cart and checkout, stopping before payment.', ch: 'Thumb.', cam: 'Tight on the button, then pull back to the whole store.', mg: 'Button press state.', tr: 'Phone shrinks back into the shop.', tx: 'YOUR BRAND.', sfx: 'Tap and a light positive tick. No “payment successful” screen.' } ] },
+ { n: 5, t: 'The other headache', c: '#f2c9c9', shots: [
+  { vo: 'But here’s something most business owners don’t realise: having a website is only one part of running a successful online business.', vis: 'The store becomes one tile of five; four empty tiles appear beside it.', ch: 'Nkem at the counter, thinking.', cam: 'Slow push.', mg: 'Tile grid builds; only “Website” is filled.', tr: 'Music drops to a filtered pulse.', tx: 'ONLY ONE PART.', sfx: 'Music filter sweep down, low thud.' },
+  { vo: 'Because after customers place their orders, you still have inventory to manage,', vis: 'Separate window 1, Inventory: a stock notebook with crossed-out counts, “Black tote: 3 left?”.', ch: 'Her hand writing.', cam: 'Window slides in from the left.', mg: 'Neutral task window, not a Selmo screen.', tr: 'Next window stacks on top.', tx: 'INVENTORY', sfx: 'Paper scratch.' },
+  { vo: 'invoices to generate,', vis: 'Window 2, Invoices: a hand-typed invoice in a notes app.', ch: 'None.', cam: 'Slides in.', mg: 'Neutral window.', tr: 'Stacks.', tx: 'INVOICES', sfx: 'Keyboard taps.' },
+  { vo: 'payments to receive', vis: 'Window 3, Payments: “Did the transfer come in?” with a loading spinner. No account numbers, no confirmation.', ch: 'None.', cam: 'Slides in.', mg: 'Neutral window.', tr: 'Stacks.', tx: 'PAYMENTS', sfx: 'Waiting tick.' },
+  { vo: 'and deliveries to arrange.', vis: 'Window 4, Delivery: “Book a pickup” with the real GIG Logistics logo, labelled “Example delivery partner”, proportions untouched.', ch: 'None.', cam: 'Slides in.', mg: 'Neutral window; logo on a white tile.', tr: 'Stacks.', tx: 'DELIVERY · Example delivery partner', sfx: 'Phone dial tone, short.' },
+  { vo: 'And managing all these separately can become another headache.', vis: 'The four windows multiply and overlap, notifications pile up; Nkem presses her temple.', ch: 'Nkem, close, tired but not distressed.', cam: 'Slight handheld shake.', mg: 'Windows jitter and crowd the frame.', tr: 'Everything freezes, then silence.', tx: 'ANOTHER HEADACHE.', sfx: 'Overlapping pings build into a tense chord, cut to silence.' } ] },
+ { n: 6, t: 'One dashboard', c: '#c6f432', shots: [
+  { vo: 'Imagine having your website, inventory, invoices, payments and order management', vis: 'On each word, its window flies to the centre.', ch: 'None.', cam: 'Static; depth parallax.', mg: 'Five windows converge in time with the words.', tr: 'They fly into a laptop screen.', tx: 'None.', sfx: 'Five rising ticks; music returns.' },
+  { vo: 'all working together in one place.', vis: 'A laptop on Nkem’s counter lights up with the Selmo dashboard (rebuilt from your screenshot, demo figures).', ch: 'Nkem in soft focus beside the laptop.', cam: 'Push-in from the shop to the screen.', mg: 'Screen glow, legible UI, no distortion.', tr: 'Push through to full-screen UI.', tx: 'None.', sfx: 'Dashboard reveal: warm power-up chord.' },
+  { vo: 'That’s what Selmo brings to your business.', vis: 'Full-screen dashboard. Stat cards count up: ₦1,295,000, ₦5,842,500, 124 customers; the revenue line draws.', ch: 'None.', cam: 'Slow push with parallax between cards.', mg: 'Count-ups, line draw.', tr: 'Continuous.', tx: 'Demo figures · illustration', sfx: 'Soft counter ticks.' },
+  { vo: 'With Selmo, you can do all this in one dashboard.', vis: 'Lime highlight walks the real sidebar: Products, Inventory, Invoices, Wallet, Delivery, Orders.', ch: 'None.', cam: 'Glide down the sidebar.', mg: 'Callout tag on each item.', tr: 'Pull back to the laptop in the shop.', tx: 'ALL IN ONE DASHBOARD.', sfx: 'UI tick on each highlight.' } ] },
+ { n: 7, t: 'Getting started', c: '#e3e8f6', shots: [
+  { vo: 'And getting started is easier than you think.', vis: 'Nkem’s phone shows the order alert in the format your site uses: “Selmo · now / New order 🎉 ₦35,000 · Èkó Tote · Adaeze O.” The same order appears in Recent orders on the laptop.', ch: 'Nkem smiles, relaxed.', cam: 'Rack focus from phone to laptop.', mg: 'Alert slides down.', tr: 'Cut to packing.', tx: 'None.', sfx: 'Order alert chime.' },
+  { vo: '', dur: 3.2, vis: 'Nkem wraps a tan Èkó Tote in tissue and puts it in a kraft bag, ready to send out.', ch: 'Nkem, hands and face, same outfit.', cam: 'Short motion clip, gentle push.', mg: 'None.', tr: 'Bag closes, cut on the music.', tx: 'None. No sales promises.', sfx: 'Paper rustle, bag snap.' } ] },
+ { n: 8, t: 'Call to action', c: '#c6f432', shots: [
+  { vo: 'If you’re ready to give your business its own website, click the sign-up button below this video,', vis: 'Navy screen; big type with an arrow pointing down to where the ad’s Sign Up button sits.', ch: 'None.', cam: 'Type animates, no camera.', mg: 'Kinetic type, arrow pulses.', tr: 'Hard cut.', tx: 'CREATE YOUR ONLINE STORE. / GET STARTED WITH SELMO.', sfx: 'Impact on “sign-up”.' },
+  { vo: 'create your Selmo account and get your online store up and running in the next five minutes.', vis: 'Nkem Studio’s store on the phone, live; the 5:00 timer from the hook returns and completes.', ch: 'None.', cam: 'Push-in on the phone.', mg: 'Timer closes the loop from scene 1.', tr: 'Cut.', tx: 'Get 2 days of free access when you sign up.', sfx: 'Timer completes with a chime.' },
+  { vo: 'Prefer a little help getting started? Simply comment WEBSITE, and a member of our team will reach out to guide you through the process.', vis: 'A comment box types “WEBSITE”; a reply bubble appears.', ch: 'None.', cam: 'Static.', mg: 'Lime “COMMENT WEBSITE” chip, typing animation.', tr: 'Dissolve to logo.', tx: 'COMMENT WEBSITE', sfx: 'Key taps, send pop.' },
+  { vo: 'Selmo. Sell better with full business automation.', vis: 'Selmo logo lockup on navy.', ch: 'None.', cam: 'Static.', mg: 'Logo signature reveal, exact logo.', tr: 'Hold 1.5 s, end.', tx: 'SELMO. / SELL BETTER WITH FULL BUSINESS AUTOMATION.', sfx: 'Logo signature sound, music ends on it.' } ] }
+];
+
+let t = 0, shots = 0, wc = 0;
+SC.forEach(sc => {
+  sc.t0 = t;
+  sc.shots.forEach((s, i) => { s.d = s.vo ? est(s.vo) : s.dur; s.t0 = t; t += s.d; shots++; wc += words(s.vo || ''); });
+  t += GAP; sc.t1 = t;
+});
+const END = t + 1.5, TOTAL = END;
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const R = Math.round(TOTAL);
+for (const id of ['durHead', 'durDec', 'durDec2']) document.getElementById(id).textContent = R;
+document.getElementById('shotCount').textContent = shots;
+document.getElementById('wordCount').textContent = wc;
+document.getElementById('wc2').textContent = wc;
+
+document.getElementById('tl').innerHTML = SC.map(sc => `<div style="width:${((sc.t1 - sc.t0) / TOTAL * 100).toFixed(2)}%;background:${sc.c}" title="Scene ${sc.n}: ${esc(sc.t)}">${sc.n}<small>${fmt(sc.t0)}</small></div>`).join('');
+document.getElementById('scriptList').innerHTML = SC.map(sc => `<p><b>Scene ${sc.n} · ${esc(sc.t)} · ${fmt(sc.t0)}–${fmt(sc.t1)}</b>${esc(sc.shots.map(s => s.vo).filter(Boolean).join(' ')) || '<i>No narration: the end of scene 2 runs over it.</i>'}</p>`).join('');
+
+const F = [['vis', 'Visual'], ['ch', 'Character'], ['cam', 'Camera'], ['mg', 'Motion graphics'], ['tr', 'Transition'], ['tx', 'On-screen text'], ['sfx', 'Sound']];
+document.getElementById('scenes').innerHTML = SC.map(sc => `<div class="scene"><header><h3>Scene ${sc.n}: ${esc(sc.t)}</h3><span class="sm">${fmt(sc.t0)}–${fmt(sc.t1)} · about ${(sc.t1 - sc.t0).toFixed(1)} s</span></header><div class="shots">${sc.shots.map((s, i) => `<article class="shot"><div class="id">${sc.n}.${i + 1}<small>${fmt(s.t0)}<br>${s.d.toFixed(1)} s</small></div><div><p class="vo${s.vo ? '' : ' none'}">${s.vo ? '“' + esc(s.vo) + '”' : 'No narration'}</p><dl>${F.map(([k, l]) => `<div><dt>${l}</dt><dd>${esc(s[k])}</dd></div>`).join('')}</dl></div></article>`).join('')}</div></div>`).join('');
+
+const AUD = [
+ ['Selmo logo', 'film/assets/logo-tile.png and the v4 lockup', 'ok', 'Real logo, used unaltered at the end and inside the dashboard.'],
+ ['GIG Logistics logo', 'useselmo.com/couriers/gig.png (240×173)', 'ok', 'Real file from your site, proportions kept. It is small: I’ll show it no wider than 240 px unless you send a larger official file.'],
+ ['Dashboard', 'Your screenshot (1918×945)', 'ok', 'Rebuilt exactly with demo figures (frame above). Earnings rule and populated rows to confirm.'],
+ ['Storefront', 'Your luxelayers.com.ng recording (6.5 s, 896×1920)', 'ok', 'Real Selmo template; reference for Nkem Studio’s store. Luxe Layers’ own footage only with their permission.'],
+ ['Product page, cart, checkout', 'Not supplied', 'need', 'One more phone recording of a purchase flow, stopping before payment.'],
+ ['Nkem (character)', 'Generated, two options', 'ok', 'Pick A or B; every shop shot is generated from it.'],
+ ['Nkem Studio product photos', 'To generate (6 images)', 'make', 'Èkó Tote in Black, Tan, Brown, plus scarves and accessories, for the store, gallery and DMs.'],
+ ['Shop stills', 'To generate (8 images)', 'make', 'Counter, phone in hand, laptop on counter, thinking, temple press, smiling, packing.'],
+ ['Motion clips', 'To generate (3–4 clips)', 'make', 'Image-to-video for the opening push-in, picking up the phone and packing. Price quoted before each.'],
+ ['Narration', 'Amy, V2eZElP7Lz5raPWtjrET, eleven_v4', 'ok', 'Same voice as v4. Hook tested; full script after approval.'],
+ ['Music', 'Your choice (decision 6)', 'need', 'Licensed track with paid-ads rights, or an original score.'],
+ ['Sound effects', 'ElevenLabs sound effects and my own', 'make', 'Only the purposeful list in the brief; no random whooshes.'],
+ ['Fonts', 'Plus Jakarta Sans (open licence)', 'ok', 'Matches the Selmo dashboard and site.'],
+ ['Icons', 'Lucide (open licence)', 'ok', 'Same family as the dashboard’s sidebar icons.']
+];
+const ST = { ok: ['Ready', 'ok'], need: ['Needed from you', 'need'], make: ['I’ll make', 'make'] };
+document.getElementById('audit').innerHTML = AUD.map(([a, s, st, n]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(s)}</td><td class="st ${ST[st][1]}">${ST[st][0]}</td><td>${esc(n)}</td></tr>`).join('');
+
+const B = [['Motion clips (4)', 8500], ['Shop stills (8)', 1624], ['Product photos (6)', 1218], ['Narration, takes and fixes', 2400], ['Sound effects', 2000], ['Transcription checks', 300]];
+const BT = B.reduce((a, [, v]) => a + v, 0), MX = Math.max(...B.map(b => b[1]));
+document.getElementById('bars').innerHTML = B.map(([l, v]) => `<div class="bar"><span>${esc(l)}</span><i style="width:${(v / MX * 100).toFixed(1)}%"></i><span>${v.toLocaleString('en-GB')}</span></div>`).join('') + `<div class="bar"><span><b>Total</b></span><span></span><span>${BT.toLocaleString('en-GB')}</span></div>`;
+document.getElementById('budgetTotal').textContent = BT.toLocaleString('en-GB');
+document.getElementById('left').textContent = (33822 - BT).toLocaleString('en-GB');
+}
+</script>
+</body>
+</html>
