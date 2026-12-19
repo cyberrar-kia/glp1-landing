@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=412">
+<title>Nkem Studio · Selmo storefront template (replica for the advert)</title>
+<!-- Rebuilt from a screen recording of a live store on Selmo's storefront template: same template, layout and type;
+     Nkem Studio's own name, products and a navy accent (store colours are set in Selmo's design editor). -->
+<style>
+@font-face{font-family:PJS;font-weight:400;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2)}
+@font-face{font-family:PJS;font-weight:500;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2)}
+@font-face{font-family:PJS;font-weight:600;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2)}
+@font-face{font-family:PJS;font-weight:700;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-700-normal.woff2)}
+@font-face{font-family:PJS;font-weight:800;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2)}
+@font-face{font-family:PJS;font-weight:400;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:PJS;font-weight:500;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:PJS;font-weight:700;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:PF;font-weight:700;src:url(fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:PF;font-weight:400;font-style:italic;src:url(fonts/playfair-display-latin-400-italic.woff2)}
+:root{--accent:#0B1437;--accent2:#C6F24E;--ink:#0f1430;--bg:#f3f4f9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:412px;background:var(--bg);font-family:PJS,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.ticker{height:42px;background:var(--accent);color:var(--accent2);font:700 15px PJS;white-space:nowrap;overflow:hidden;display:flex;align-items:center}
+.ticker span{padding-left:6px}
+.hero{position:relative;height:560px;overflow:hidden;background:#0b1437}
+.hero img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero .tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,55,.82) 0%,rgba(11,20,55,.55) 48%,rgba(11,20,55,.12) 100%),linear-gradient(180deg,rgba(11,20,55,.5) 0%,rgba(11,20,55,0) 30%)}
+.head{position:absolute;left:0;right:0;top:0;height:76px;display:flex;align-items:center;padding:0 16px;z-index:2}
+.logo{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.logo b{font:700 22px PF;color:var(--accent);margin-top:-2px}
+.name{font:700 18.5px PJS;color:#fff;margin-left:10px;letter-spacing:-.2px}
+.cart{margin-left:auto;width:26px;height:26px}
+.copy{position:absolute;left:24px;top:142px;right:24px;z-index:2}
+.kick{font:700 12.5px PJS;letter-spacing:4.2px;color:var(--accent2)}
+.title{font:700 48px/1.02 PF;color:#fff;margin-top:20px;letter-spacing:-.5px}
+.tag{display:flex;align-items:center;gap:14px;margin-top:18px}
+.tag i{display:block;width:42px;height:1.5px;background:var(--accent2)}
+.tag em{font:italic 400 21px PF;color:rgba(255,255,255,.9)}
+.btn{display:inline-flex;align-items:center;gap:6px;margin-top:36px;height:52px;padding:0 24px;border-radius:14px;background:#fff;color:var(--ink);font:700 17px PJS;letter-spacing:-.2px}
+.sec{padding:34px 16px 8px;font:700 25px PJS;letter-spacing:-.4px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:8px 16px 0}
+.card .im{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#ebe7df}
+.card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;left:8px;bottom:8px;background:var(--accent);color:#fff;font:700 12px PJS;padding:3px 8px;border-radius:999px}
+.t{font:500 15px PJS;margin-top:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b1f33}
+.p{margin-top:3px;font:700 17px PJS;color:var(--ink);letter-spacing:-.2px;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden}
+.p s{font:500 12.5px PJS;color:#9aa0b4}
+.add{margin-top:10px;height:44px;border-radius:12px;background:var(--accent);color:#fff;font:700 15px PJS;display:grid;place-items:center}
+.foot{padding:56px 0 40px;text-align:center;font:400 13px PJS;color:#8b91a6}
+</style></head>
+<body>
+<div class="ticker" id="ticker"><span>Shop with confidence — fast, secure checkout. ✦ Shop with confidence — fast, secure checkout. ✦ Shop with confidence — fast, secure checkout.</span></div>
+<section class="hero" id="hero">
+  <img class="ph" src="../assets/gen/product/hero.png" alt="">
+  <div class="tint"></div>
+  <div class="head"><div class="logo"><b>N</b></div><div class="name">Nkem Studio</div>
+    <svg class="cart" id="cart" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></div>
+  <div class="copy">
+    <div class="kick">NEW ARRIVALS</div>
+    <div class="title">Nkem Studio</div>
+    <div class="tag"><i></i><em>Crafted to Carry</em></div>
+    <div class="btn" id="shop">Shop the collection →</div>
+  </div>
+</section>
+<div class="sec" id="secTop">Top Collection</div>
+<div class="grid" id="grid"></div>
+<div class="foot">Nkem Studio · Powered by Selmo</div>
+<script>
+const P = [
+  { k: 'black', t: 'Èkó Tote · Black', p: '₦35,000.00', img: 'tote_black.jpg' },
+  { k: 'tan', t: 'Èkó Tote · Tan', p: '₦35,000.00', old: '₦45,000.00', badge: '22% off', img: 'tote_tan.jpg' },
+  { k: 'brown', t: 'Èkó Tote · Brown', p: '₦35,000.00', img: 'tote_brown.jpg' },
+  { k: 'indigo', t: 'Silk scarf · Indigo', p: '₦12,500.00', img: 'scarf_indigo.jpg' },
+];
+document.getElementById('grid').innerHTML = P.map(o => `<div class="card" id="card_${o.k}"><div class="im"><img src="../assets/gen/product/${o.img}" alt="">${o.badge ? `<span class="badge">${o.badge}</span>` : ''}</div>
+  <div class="t">${o.t}</div><div class="p"><span class="pr">${o.p}</span>${o.old ? `<s>${o.old}</s>` : ''}</div><div class="add">Add to cart</div></div>`).join('');
+Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => i.onload = i.onerror = r))).then(() => document.fonts.ready).then(() => { document.body.dataset.ready = 1; });
+</script>
+</body></html>

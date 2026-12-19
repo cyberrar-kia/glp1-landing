@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Selmo · Advert 02 · 9:16 master</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:400;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:500;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:600;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:700;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-weight:800;src:url(../../film/assets/fonts/plus-jakarta-sans-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:PF;font-weight:700;font-style:normal;src:url(../ui/fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:PF;font-weight:400;font-style:italic;src:url(../ui/fonts/playfair-display-latin-400-italic.woff2) format("woff2")}
+html,body{margin:0;background:#111;color:#ddd;font:14px system-ui,sans-serif}
+#stage{display:block}
+body:not(.render) #stage{height:calc(100vh - 56px);width:auto;margin:0 auto}
+#ui{display:flex;gap:10px;align-items:center;padding:10px 16px;height:36px}
+#ui input[type=range]{flex:1}
+body.render #ui{display:none}
+</style>
+</head><body>
+<canvas id="stage" width="1080" height="1920"></canvas>
+<div id="ui"><button id="play">Play</button><input id="scrub" type="range" min="0" max="92.24" step="0.0333" value="0"><span id="tc">0.00</span></div>
+<script src="../vo/vo.js"></script>
+<script src="timeline.js"></script>
+<script src="src/lib.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/film.js"></script>
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('render')) document.body.classList.add('render');
+  const cv = document.getElementById('stage');
+  const ctx = cv.getContext('2d', { willReadFrequently: true, alpha: false });
+  const img = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => i.decode().then(() => res(i), () => res(i)); i.onerror = () => rej(new Error('image ' + src)); i.src = src; });
+  const json = async src => (await fetch(src)).json();
+  const CARTOON = ['hook_shop', 'face_hopeful', 'face_flat', 'smile_phone', 'thinking', 'headache', 'laptop', 'packing'];
+  const PROD = ['tote_black', 'tote_tan', 'tote_brown', 'scarf_indigo', 'scarf_cream', 'hero'];
+  const ICONS = ['store', 'shopping-bag', 'receipt', 'receipt-text', 'wallet', 'truck'];
+  const A = {};
+  // Lucide icons drawn once in black at 192 px, tinted on demand (cached per colour)
+  const iconBase = {}, iconTint = new Map();
+  A.icon = (name, col) => {
+    const key = name + '|' + col; let c = iconTint.get(key); if (c) return c;
+    const b = iconBase[name]; if (!b) return null;
+    c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d');
+    x.drawImage(b, 0, 0, 192, 192); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, 192, 192);
+    iconTint.set(key, c); return c;
+  };
+  // motion-clip frames load on demand (files are 1-based: f_001.jpg is frame 0)
+  const clips = new Map();
+  A.clip = (name, i) => { const e = clips.get(name + i); if (!e || !e.im) throw new Error('clip frame not loaded ' + name + ' ' + i); e.used = performance.now(); return e.im; };
+  async function needClip(name, i) {
+    const k = name + i; let e = clips.get(k);
+    if (!e) { e = { p: img(`assets/clips/${name}/f_${String(i + 1).padStart(3, '0')}.jpg`).then(im => (e.im = im)) }; clips.set(k, e); }
+    e.used = performance.now(); await e.p;
+    if (clips.size > 72) [...clips.entries()].filter(([, v]) => v.im).sort((a, b) => a[1].used - b[1].used).slice(0, clips.size - 60).forEach(([key]) => clips.delete(key));
+  }
+  const ready = (async () => {
+    const weights = [400, 500, 600, 700, 800];
+    await Promise.all(weights.map(w => document.fonts.load(`${w} 40px "Plus Jakarta Sans"`, 'Aa₦Èkó·•—…')));
+    await Promise.all([document.fonts.load('700 40px PF', 'N'), document.fonts.load('italic 400 40px PF', 'C')]);
+    await document.fonts.ready;
+    const [M, AS] = await Promise.all([json('assets/ui/ui.json'), json('assets/assets.json')]);
+    const cart = await Promise.all(CARTOON.map(n => img(`assets/cartoon/${n}.jpg`)));
+    const prod = await Promise.all(PROD.map(n => img(`assets/product/${n}.jpg`)));
+    [A.store, A.storeNT, A.dashBase, A.dashFull, A.dashNoRow, A.dashRow, A.logo, A.gig] = await Promise.all([
+      'assets/ui/store@3x.png', 'assets/ui/store_noticker@3x.png', 'assets/ui/dash_base@2x.png', 'assets/ui/dash_full@2x.png',
+      'assets/ui/dash_norow@2x.png', 'assets/ui/dash_order0@2x.png', '../ui/selmo-logo-tile.png', '../../film/assets/partners/gig.png'].map(img));
+    await Promise.all(ICONS.map(async n => {
+      const svg = (await (await fetch(`../ui/icons/${n}.svg`)).text()).replace(/currentColor/g, '#000').replace(/width="24"/, 'width="192"').replace(/height="24"/, 'height="192"');
+      iconBase[n] = await img('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+    }));
+    A.cartoon = Object.fromEntries(CARTOON.map((n, i) => [n, cart[i]]));
+    A.prod = Object.fromEntries(PROD.map((n, i) => [n, prod[i]]));
+    { // the advance of a tabular figure (the dashboard's figures use font-feature-settings: 'tnum'), per px of font size
+      const sp = document.createElement('span'); sp.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:800 100px 'Plus Jakarta Sans';letter-spacing:0;font-feature-settings:'tnum'";
+      sp.textContent = '0123456789'; document.body.appendChild(sp); A.tnum = sp.getBoundingClientRect().width / 1000; sp.remove();
+    }
+    FILM.init(A, M, AS);
+    ctx.font = '40px "Noto Color Emoji"'; ctx.fillText('🎉😍💬', 0, -100);       // warm the emoji font
+    return true;
+  })();
+  const W = 1080, H = 1920, SHUTTER = 0.5 / TL.fps;   // 180° shutter
+  let acc = null;
+  async function frame(t, samples = 12) {
+    await Promise.all(FILM.clipNeeds(t - SHUTTER / 2, t + SHUTTER / 2).map(([n, i]) => needClip(n, i)));
+    const want = FILM.needsBlur(t);
+    if (samples <= 1 || !want) { FILM.draw(ctx, t); return 1; }
+    samples = Math.min(samples, want);
+    if (!acc) acc = new Float32Array(W * H * 4); else acc.fill(0);
+    for (let i = 0; i < samples; i++) {
+      FILM.draw(ctx, t - SHUTTER / 2 + SHUTTER * (i + .5) / samples);
+      const d = ctx.getImageData(0, 0, W, H).data;
+      for (let j = 0; j < d.length; j++) acc[j] += d[j];
+    }
+    const out = ctx.createImageData(W, H), o = out.data, k = 1 / samples;
+    for (let j = 0; j < o.length; j++) o[j] = acc[j] * k + .5;
+    ctx.putImageData(out, 0, 0);
+    return samples;
+  }
+  window.film = { ready, frame, canvas: cv, TL, ctx };
+  // preview
+  const sc = document.getElementById('scrub'), tc = document.getElementById('tc'), pb = document.getElementById('play');
+  let playing = false, t0 = 0, s0 = 0, busy = false;
+  const show = async t => { if (busy) return; busy = true; try { await frame(t, 1); tc.textContent = t.toFixed(2); } finally { busy = false; } };
+  ready.then(() => { const t = +(qs.get('t') || 0); sc.value = t; if (!qs.has('render')) show(t); }).catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#f66">${e.stack || e}</pre>`); });
+  sc.addEventListener('input', () => { playing = false; pb.textContent = 'Play'; show(+sc.value); });
+  pb.addEventListener('click', () => { playing = !playing; pb.textContent = playing ? 'Pause' : 'Play'; t0 = performance.now(); s0 = +sc.value; if (playing) requestAnimationFrame(loop); });
+  function loop(now) { if (!playing) return; let t = s0 + (now - t0) / 1000; if (t > TL.duration) { t = 0; t0 = now; s0 = 0; } sc.value = t; show(t); requestAnimationFrame(loop); }
+})();
+</script>
+</body></html>

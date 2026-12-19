@@ -6,3 +6,7 @@ assets/supplied/selmo-dashboard-overview.png
 assets/supplied/*.mp4
 storyboard/store_ref.jpg
 vo/tests/*.wav
+# Frames extracted from assets/gen/clips/*.mp4 by film/tools/prep_assets.py (regenerate, don't commit)
+film/assets/clips/
+film/out/
+audio/sfx_raw/
