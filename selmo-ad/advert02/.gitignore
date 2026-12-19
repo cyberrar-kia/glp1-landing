@@ -10,3 +10,5 @@ vo/tests/*.wav
 film/assets/clips/
 film/out/
 audio/sfx_raw/
+audio/out/
+__pycache__/

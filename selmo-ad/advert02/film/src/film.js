@@ -503,7 +503,7 @@ const FILM = (() => {
       });
       const hv = ep(t, s.into[1] - .22, s.into[1]);       // hand over to the flat dashboard at the end of the push
       if (hv > 0) { ctx.save(); ctx.globalAlpha = hv; dashDraw(ctx, VIEW, { count: cnt, line: ln }); ctx.restore(); }
-      demoLabel(ctx, t, s.count[0] - .1, T.s7.pack);
+      demoLabel(ctx, t, s.count[0] - .1, s.side[0] + .3);
       return;
     }
     const X = dashDraw(ctx, dashView(t), { count: cnt, line: ln }), D = M.dash;
@@ -515,7 +515,7 @@ const FILM = (() => {
         UI.check(ctx, r[0] + r[2] - 22 * X.k, r[1] + r[3] / 2, Math.max(.01, (i === idx ? 9 * u : 8) * X.k));
       }
     }
-    demoLabel(ctx, t, s.count[0] - .1, T.s7.pack);
+    demoLabel(ctx, t, s.count[0] - .1, s.side[0] + .3);   // off for the sidebar walk (no figures in view)
   }
   // camera over the flat dashboard: the figures, then down the sidebar following the highlighted item
   function dashView(t) {
@@ -544,7 +544,7 @@ const FILM = (() => {
       veil(ctx, DASH_BG, 1 - ep(t, s.out[0], s.out[0] + .22));            // out of the flat dashboard
       const al = pop(t, s.alert, 14, .62), out = ep(t, s.pack - .3, s.pack, E.in3);
       if (al > 0) UI.notif(ctx, 72, lerp(170, 292, clamp(al)) - out * 260, 640, { selmo: 1, title: 'Selmo', when: 'now', body: 'New order 🎉 ₦35,000', body2: 'Èkó Tote · Adaeze O.', a: clamp(al * 2) * (1 - out), h: 170 });
-      demoLabel(ctx, t, s.out[0] - 1, s.pack);
+      demoLabel(ctx, t, s.out[0] + .1, s.pack);          // back with the figures (and the demo order)
       return;
     }
     cover(ctx, clipFrame('packing', .15 + (t - s.pack) * 1.22), 470, 900, lerp(1.0, 1.05, prog(t, s.pack, T.s8.in + .4)));   // she packs it

@@ -220,7 +220,7 @@
   add(s8.in, 'cta_hit');
   add(s8.arrow, 'impact_soft');
   add(s8.timer[1] - 0.05, 'timer_done');
-  add(s8.type[0], 'keys', { dur: s8.type[1] - s8.type[0] }); add(s8.type[1] + 0.12, 'send_pop'); add(s8.reply, 'dm_in', { i: 2, v: 0.6 });
+  add(s8.type[0], 'typing', { dur: s8.type[1] - s8.type[0] }); add(s8.type[1] + 0.12, 'send_pop'); add(s8.reply, 'dm_in', { i: 2, v: 0.6 });
   add(s8.logo + 0.25, 'logo_hit');
   TL.sfx = S.sort((a, b) => a.t - b.t);
 
