@@ -26,7 +26,7 @@ GAPS = {idx(['think', 'about']): 0.10,                 # hook -> DM problem
         idx(['but', 'what', 'if']): 1.90,              # scene 3: the customer goes quiet
         idx(['but', "here's"]): 0.40,                  # store -> the other headache
         idx(['imagine', 'having']): 0.70,              # freeze, then everything converges
-        idx(['if', "you're"]): 2.20,                   # scene 7: packing the order
+        idx(['if', "you're"]): 0.60,                   # scene 7: packing the order (was 2.20; shortened at client request)
         }
 TAIL = 1.6
 def fade(x, n=240):

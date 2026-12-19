@@ -12,7 +12,7 @@
     throw new Error('not in narration: ' + phrase);
   };
   const s = (p, k) => V(p, k).s, e = (p, k) => V(p, k).e;
-  const END = 92.24;
+  const END = 90.64;                                  // = length of vo/narration_final.flac
 
   const TL = {
     fps: 30, W: 1080, H: 1920, duration: END, V, s, e,
@@ -216,7 +216,7 @@
   add(s6.side[0], 'whoosh_soft');
   for (let i = 0; i < 6; i++) add(s6.walk[0] + i * (s6.walk[1] - s6.walk[0]) / 6, 'ui_tick', { v: 0.55, i });
   add(s7.alert, 'order_alert');
-  add(s7.pack, 'paper_rustle', { dur: 2.2 }); add(s7.pack + 2.1, 'bag_snap');
+  add(s7.pack, 'paper_rustle', { dur: s8.in - s7.pack + 0.1 });
   add(s8.in, 'cta_hit');
   add(s8.arrow, 'impact_soft');
   add(s8.timer[1] - 0.05, 'timer_done');

@@ -4,8 +4,8 @@
 
 | What | Where | Spec |
 |---|---|---|
-| Master film | `selmo-ad/renders/selmo-advert02-9x16.mp4` | 1080×1920 (9:16), 30 fps, H.264 High, AAC 320 kb/s stereo 48 kHz, 92.24 s, −14 LUFS integrated, true peak ≤ −1 dBTP |
-| Narration | `advert02/vo/narration_final.flac` (with `vo/words.json`, every word timed) | 48 kHz mono, 92.24 s, voice "Amy" (V2eZElP7Lz5raPWtjrET), eleven_v4 |
+| Master film | `selmo-ad/renders/selmo-advert02-9x16.mp4` | 1080×1920 (9:16), 30 fps, H.264 High, AAC 320 kb/s stereo 48 kHz, 90.64 s, −14 LUFS integrated, true peak ≤ −1 dBTP |
+| Narration | `advert02/vo/narration_final.flac` (with `vo/words.json`, every word timed) | 48 kHz mono, 90.64 s, voice "Amy" (V2eZElP7Lz5raPWtjrET), eleven_v4 |
 | Stems | `advert02/audio/stems/vo.flac`, `sfx.flac`, `mix_master.flac` | 48 kHz stereo; vo + sfx = mix before mastering |
 | Project files | `advert02/film/` (picture), `advert02/audio/build.py` (sound), `advert02/vo/` (narration assembly) | see "Rebuild" below |
 
